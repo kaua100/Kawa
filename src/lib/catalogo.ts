@@ -890,6 +890,26 @@ export const SEGMENTOS: Segmento[] = [
     gancho: "Vocês atendem mais motoboy ou cliente particular?",
     oQueMostrar: "revisão, mecânica, peças, marcas atendidas, prazo e localização",
   },
+  {
+    id: "munck",
+    nome: "caminhão munck",
+    plural: "empresas de caminhão munck",
+    cliente: "cliente",
+    clientes: "clientes",
+    comoBuscam: "procuram caminhão munck na região quando precisam içar ou remover uma carga, querem saber a capacidade e se atende no dia",
+    dores: [
+      "quem precisa de munck com urgência liga para o primeiro que aparece no Google",
+      "a capacidade do guindaste, o alcance e os serviços não aparecem para quem não conhece a empresa",
+      "o cliente pede orçamento pelo WhatsApp sem dizer peso, distância ou local, e a conversa se arrasta",
+    ],
+    argumentos: [
+      "um site com capacidade, alcance, tipos de serviço e região atendida mostra que vocês dão conta da carga",
+      "um botão de orçamento pelo WhatsApp já pede peso, origem e destino",
+      "aparecer no Google quando alguém procura caminhão munck na região traz serviço de construtora e empresa",
+    ],
+    gancho: "Vocês atendem mais construtora ou serviço avulso?",
+    oQueMostrar: "serviços de içamento e remoção, capacidade dos caminhões, região atendida, fotos de serviços e contato",
+  },
 ];
 
 /** Termo usado na busca do Google Maps para cada nicho. */
@@ -934,6 +954,7 @@ export const TERMO_MAPS: Record<SegmentoId, string> = {
   "ar-condicionado": "instalação de ar-condicionado",
   lavanderia: "lavanderia",
   "oficina-motos": "oficina de motos",
+  munck: "caminhão munck",
 };
 
 /**
@@ -982,6 +1003,7 @@ export const POTENCIAL: Record<SegmentoId, 1 | 2 | 3> = {
   "ar-condicionado": 3,
   lavanderia: 2,
   "oficina-motos": 2,
+  munck: 3,
 };
 
 /** Nichos em ordem de potencial, para os atalhos da busca. */
@@ -997,6 +1019,7 @@ export const canalNome = (id: Canal) => CANAIS.find((c) => c.id === id)?.nome ??
  * Evita mensagem falando de dentista para uma barbearia quando a busca foi feita com outro nicho selecionado.
  */
 const PISTAS: [SegmentoId, RegExp][] = [
+  ["munck", /munck|guindaste|guindauto|i[cç]amento/i],
   ["oficina-motos", /moto ?pe[cç]as|oficina de motos?|mec[aâ]nica de motos?|motos? ?center|motocicleta/i],
   ["ar-condicionado", /ar[- ]condicionado|climatiza|refrigera[cç][aã]o/i],
   ["chaveiro", /chaveiro|fechadura/i],

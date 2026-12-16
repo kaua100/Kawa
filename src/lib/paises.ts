@@ -104,6 +104,7 @@ export const SEG_EN: Record<SegmentoId, SegTrad> = {
   chaveiro: { termo: "locksmith", plural: "locksmiths", mostrar: "your services, 24-hour call-outs, the areas you cover, car keys and locks" },
   "ar-condicionado": { termo: "air conditioning installation", plural: "air conditioning companies", mostrar: "installation, cleaning, maintenance, brands and a quote" },
   lavanderia: { termo: "laundry service", plural: "laundry services", mostrar: "your services, prices, turnaround, pickup and delivery and location" },
+  munck: { termo: "crane truck service", plural: "crane truck companies", mostrar: "lifting and hauling services, crane capacity, service area, job photos and contact" },
   "oficina-motos": { termo: "motorcycle repair", plural: "motorcycle repair shops", mostrar: "servicing, repairs, parts, brands, turnaround and location" },
 };
 
@@ -147,6 +148,7 @@ export const SEG_ES: Record<SegmentoId, SegTrad> = {
   chaveiro: { termo: "cerrajero", plural: "cerrajeros", mostrar: "los servicios, la atención 24 horas, las zonas que cubrís, llaves de coche y cerraduras" },
   "ar-condicionado": { termo: "instalación de aire acondicionado", plural: "empresas de aire acondicionado", mostrar: "instalación, limpieza, mantenimiento, marcas y presupuesto" },
   lavanderia: { termo: "lavandería", plural: "lavanderías", mostrar: "los servicios, los precios, los plazos, la recogida y entrega y la ubicación" },
+  munck: { termo: "camión grúa", plural: "empresas de camión grúa", mostrar: "servicios de elevación y transporte, capacidad de las grúas, zona de servicio, fotos de trabajos y contacto" },
   "oficina-motos": { termo: "taller de motos", plural: "talleres de motos", mostrar: "revisiones, mecánica, recambios, marcas, plazos y la ubicación" },
 };
 

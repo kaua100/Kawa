@@ -40,7 +40,8 @@ export type SegmentoId =
   | "chaveiro"
   | "ar-condicionado"
   | "lavanderia"
-  | "oficina-motos";
+  | "oficina-motos"
+  | "munck";
 
 export type CategoriaId =
   | "primeira-ligacao"
