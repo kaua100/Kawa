@@ -72,7 +72,7 @@ const NAV: { tela: Tela; nome: string; curto: string; Icone: () => React.ReactEl
   { tela: "buscar", nome: "Buscar empresas", curto: "Buscar", Icone: IcBusca },
   { tela: "conversas", nome: "Conversas", curto: "Conversas", Icone: IcConversa },
   { tela: "sites", nome: "Criar Sites", curto: "Sites", Icone: IcSites },
-  { tela: "central", nome: "Mensagens prontas", curto: "Scripts", Icone: IcMsg },
+  { tela: "central", nome: "Estratégia", curto: "Scripts", Icone: IcMsg },
   { tela: "resultados", nome: "Resultados", curto: "Métricas", Icone: IcGrafico },
 ];
 
@@ -83,7 +83,7 @@ const TITULO: Record<Tela, string> = {
   buscar: "Buscar empresas",
   conversas: "Conversas",
   sites: "Criar Sites",
-  central: "Mensagens prontas",
+  central: "Estratégia",
   resultados: "Resultados",
   config: "Configurações",
 };
@@ -282,7 +282,6 @@ function App({ email }: { email: string }) {
           onMensagens={(id) => ir({ tela: "central", aba: "prontas", lead: id })}
           onCriarSite={(id) => ir({ tela: "sites", lead: id })}
           onConversa={zap.configurado ? (id) => ir({ tela: "conversas", conversa: chaveFone(leads.find((l) => l.id === id)?.telefone ?? "") }) : undefined}
-          onIA={integ.ia ? (id) => ir({ tela: "central", aba: "gerador", lead: id }) : undefined}
         />
       )}
 

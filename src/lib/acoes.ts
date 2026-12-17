@@ -138,6 +138,7 @@ const ESPERA: Record<string, number | null> = {
   "follow-2dias": 5,
   "follow-semana": 7,
   "follow-ultima": null,
+  "follow-valor": 3,
   "resposta-explicar": 2,
   "resposta-preco": 2,
   "resposta-como-funciona": 2,

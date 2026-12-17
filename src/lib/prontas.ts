@@ -157,6 +157,8 @@ export interface MensagemPronta {
   quando: string;
   categoria: CategoriaId;
   texto: (c: CtxZap) => string;
+  /** Objeção a que esta mensagem pertence (as objeções são em passos). */
+  grupo?: string;
   /** Versões em outros idiomas. Sem versão para Portugal, usa a do Brasil ajustada. */
   trad?: Partial<Record<Exclude<Lingua, "pt">, (c: CtxZap) => string>>;
 }
@@ -503,54 +505,50 @@ O que achou?`
       {
         id: "follow-2dias",
         titulo: "2 dias sem resposta",
-        quando: "Lembrete leve.",
+        quando: "",
         categoria: "follow-up",
-        texto: (c) => `${c.oi} Conseguiu ver o que te mandei? Se ficou alguma dúvida, me fala que te explico rapidinho.`,
+        texto: () => `Conseguiram dar uma olhada? Fiquei curioso pra saber o que acharam.`,
         trad: {
-          en: (c) => `${c.oi} Did you get a chance to look at what I sent? If you have any questions, just let me know and I'll explain quickly.`,
-          es: (c) => `${c.oi} ¿Pudiste ver lo que te envié? Si tienes alguna duda, dímelo y te lo explico rápido.`,
-          "pt-PT": (c) => `${c.oi} Conseguiu ver o que lhe enviei? Se ficou alguma dúvida, diga-me que explico rapidamente.`,
-        }
+          en: () => `Did you get a chance to take a look? I'm curious to hear what you think.`,
+          es: () => `¿Pudisteis echarle un vistazo? Tengo curiosidad por saber qué os pareció.`,
+          "pt-PT": () => `Conseguiram dar uma vista de olhos? Fiquei curioso para saber o que acharam.`,
+        },
       },
       {
         id: "follow-semana",
         titulo: "1 semana sem resposta",
-        quando: "Oferece um jeito mais fácil de conversar.",
+        quando: "",
         categoria: "follow-up",
-        texto: (c) => `${c.oi} Passando aqui de novo sobre o site de ${c.empresa}. Sei que a rotina é corrida.
-
-Prefere que eu te mande um áudio de um minuto explicando, ou que eu te chame outro dia?`,
+        texto: (c) => `Uma pergunta rápida: hoje, quando alguém procura ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""} no Google, vocês aparecem?`,
         trad: {
-          en: (c) => `${c.oi} Just following up about the ${c.empresa} website. I know things get busy.
-
-Would you prefer a one-minute voice note explaining it, or should I check back another day?`,
-          es: (c) => `${c.oi} Te escribo otra vez por la web de ${c.empresa}. Sé que el día a día va a tope.
-
-¿Prefieres que te mande un audio de un minuto explicándolo, o te escribo otro día?`,
-          "pt-PT": (c) => `${c.oi} Volto a falar consigo sobre o site de ${c.empresa}. Sei que a rotina é corrida.
-
-Prefere que lhe envie um áudio de um minuto a explicar, ou que fale consigo noutro dia?`,
-        }
+          en: (c) => `Quick question: right now, when someone searches for a ${c.termo}${c.cidade ? ` in ${c.cidade}` : ""} on Google, do you show up?`,
+          es: (c) => `Una pregunta rápida: hoy, cuando alguien busca ${c.termo}${c.cidade ? ` en ${c.cidade}` : ""} en Google, ¿aparecéis?`,
+          "pt-PT": (c) => `Uma pergunta rápida: hoje, quando alguém procura ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""} no Google, vocês aparecem?`,
+        },
+      },
+      {
+        id: "follow-valor",
+        titulo: "Sumiu depois do valor",
+        quando: "",
+        categoria: "follow-up",
+        texto: () => `Sobre o valor que passei: ficou dentro do que vocês imaginavam?`,
+        trad: {
+          en: () => `About the price I sent: was it in line with what you had in mind?`,
+          es: () => `Sobre el precio que os pasé: ¿está dentro de lo que imaginabais?`,
+          "pt-PT": () => `Sobre o valor que enviei: ficou dentro do que imaginavam?`,
+        },
       },
       {
         id: "follow-ultima",
         titulo: "Última tentativa",
-        quando: "Encerra com educação. Muita gente responde nessa.",
+        quando: "",
         categoria: "follow-up",
-        texto: (c) => `${c.oi} Vou parar de te chamar sobre isso para não incomodar.
-
-Se em algum momento fizer sentido ter ${c.umServico} para ${c.empresa}, é só me mandar mensagem aqui. Abraço.`,
+        texto: () => `Vou parar por aqui pra não incomodar. Só me contem uma coisa: foi o momento ou o site não faz sentido pra vocês agora?`,
         trad: {
-          en: (c) => `${c.oi} I'll stop messaging you about this so I don't bother you.
-
-If a website for ${c.empresa} ever makes sense, just message me here. All the best.`,
-          es: (c) => `${c.oi} Voy a dejar de escribirte sobre esto para no molestar.
-
-Si en algún momento os interesa tener una web para ${c.empresa}, escríbeme por aquí. Un saludo.`,
-          "pt-PT": (c) => `${c.oi} Vou deixar de lhe enviar mensagens sobre isto para não incomodar.
-
-Se em algum momento fizer sentido ter um site para ${c.empresa}, é só enviar-me mensagem aqui. Cumprimentos.`,
-        }
+          en: () => `I'll stop here so I don't bother you. Just tell me one thing: is it the timing, or does a website not make sense for you right now?`,
+          es: () => `Lo dejo aquí para no molestar. Solo decidme una cosa: ¿es el momento o la web no tiene sentido para vosotros ahora?`,
+          "pt-PT": () => `Fico por aqui para não incomodar. Só me digam uma coisa: foi o momento ou o site não faz sentido para vocês agora?`,
+        },
       },
     ],
   },
@@ -598,108 +596,81 @@ Dá uma lida com calma e me fala o que achou. Se preferir, te explico por áudio
     id: "objecoes",
     nome: "Respostas para objeções",
     mensagens: [
-      {
-        id: "obj-site",
-        titulo: "\"Já tenho site\"",
-        quando: "",
-        categoria: "objecoes",
-        texto: (c) => `Que bom${c.vc}. Ele tem trazido contato novo para vocês? Se quiser, dou uma olhada e te mando três sugestões de melhoria, sem compromisso.`,
-      },
-      {
-        id: "obj-sem-retorno-1",
-        titulo: "\"Já tive site / já investi e não deu resultado\" (1/2)",
-        quando: "Primeira resposta.",
-        categoria: "objecoes",
-        texto: (c) => `Entendo${c.vc}. Mas por curiosidade, quando você investiu no site, existia alguma estratégia para atrair clientes até ele ou foi feita apenas a criação da página?`,
-      },
-      {
-        id: "obj-sem-retorno-2",
-        titulo: "\"Já tive site / já investi e não deu resultado\" (2/2)",
-        quando: "Logo depois da primeira.",
-        categoria: "objecoes",
+      // Não tenho interesse
+      { id: "obj-interesse", grupo: "Não tenho interesse", titulo: "Entender", quando: "", categoria: "objecoes",
+        texto: () => `Agradeço a sinceridade! Só pra entender: vocês já estão bem atendidos na parte de marketing, ou não é prioridade no momento?` },
+      { id: "obj-interesse-2", grupo: "Não tenho interesse", titulo: "Encerrar leve", quando: "", categoria: "objecoes",
+        texto: () => `Entendi, faz sentido. Não vou insistir.
+
+Se em algum momento quiserem aparecer mais no Google, é só me chamar por aqui.` },
+
+      // Já tenho site
+      { id: "obj-site", grupo: "Já tenho site", titulo: "Perguntar", quando: "", categoria: "objecoes",
+        texto: () => `Ah, que bom! E ele tem trazido cliente novo pra vocês, ou fica mais como cartão de visita?` },
+      { id: "obj-site-2", grupo: "Já tenho site", titulo: "Mostrar a solução", quando: "", categoria: "objecoes",
+        texto: (c) => `Isso é bem comum. Geralmente falta ele aparecer pra quem procura ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""} no Google.
+
+Posso dar uma olhada e mandar 3 pontos que eu ajustaria?` },
+
+      // Já tive site e não deu resultado
+      { id: "obj-sem-retorno-1", grupo: "Já tive site e não deu resultado", titulo: "Perguntar", quando: "", categoria: "objecoes",
+        texto: (c) => `Entendo${c.vc}. Mas por curiosidade, quando você investiu no site, existia alguma estratégia para atrair clientes até ele ou foi feita apenas a criação da página?` },
+      { id: "obj-sem-retorno-2", grupo: "Já tive site e não deu resultado", titulo: "Diagnosticar", quando: "", categoria: "objecoes",
         texto: () => `Pergunto isso porque existem dois problemas bem diferentes: ter um site que ninguém encontra e ter um site que recebe visitantes, mas não consegue convertê-los em clientes.
 
-Antes de te recomendar um novo investimento, gostaria de entender o que deu errado no anterior. Afinal, não faz sentido você pagar duas vezes pelo mesmo problema.`,
-      },
-      {
-        id: "obj-sem-retorno-3",
-        titulo: "\"Já tive site / já investi e não deu resultado\": o que faltou",
-        quando: "Se disserem que foi só a criação da página.",
-        categoria: "objecoes",
-        texto: (c) => `Então provavelmente faltou o que fica por trás:
-• SEO local, pra aparecer em quem busca ${c.termo}${c.cidade ? ` em ${c.cidade}` : " na região"}
-• Perfil do Google ligado ao site
-• Google Search Console e Analytics, pra acompanhar quem entra
+Antes de te recomendar um novo investimento, gostaria de entender o que deu errado no anterior. Afinal, não faz sentido você pagar duas vezes pelo mesmo problema.` },
+      { id: "obj-sem-retorno-3", grupo: "Já tive site e não deu resultado", titulo: "Mostrar a solução", quando: "", categoria: "objecoes",
+        texto: (c) => `Então faltou o que fica por trás: SEO pra quem busca ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""}, o perfil do Google ligado ao site e acompanhar quem entra.
 
-Junto com um pouco de divulgação, é isso que traz retorno. Posso mostrar como a gente faria no caso de vocês?`,
-      },
-      {
-        id: "obj-interesse",
-        titulo: "\"Não tenho interesse\"",
-        quando: "",
-        categoria: "objecoes",
-        texto: (c) => `Tudo bem${c.vc}, obrigado por responder. Vou deixar meu contato salvo aqui. Se um dia precisar, é só chamar.`,
-      },
-      {
-        id: "obj-caro",
-        titulo: "\"Está muito caro\"",
-        quando: "",
-        categoria: "negociacao",
-        texto: (c) => `Entendo${c.vc}. Dá para começar com uma versão mais simples e completar depois, ou dividir o pagamento. Quer que eu te mande essas duas opções?`,
-      },
-      {
-        id: "obj-pensar",
-        titulo: "\"Vou pensar\"",
-        quando: "",
-        categoria: "objecoes",
-        texto: (c) => `Claro${c.vc}, pensa com calma. Ficou alguma dúvida que eu possa responder agora? Se não, te chamo na semana que vem, pode ser?`,
-      },
-      {
-        id: "obj-alguem",
-        titulo: "\"Já tenho alguém que cuida disso\"",
-        quando: "",
-        categoria: "objecoes",
-        texto: () => `Que bom que vocês têm alguém cuidando disso. Essa pessoa faz o site também ou cuida mais das redes sociais? Se for só das redes, o site pode somar com o trabalho dela.`,
-      },
-      {
-        id: "obj-dinheiro",
-        titulo: "\"Não tenho dinheiro agora\"",
-        quando: "",
-        categoria: "objecoes",
-        texto: (c) => `Entendo${c.vc}, obrigado pela sinceridade. Qual mês seria melhor para eu te chamar de novo?`,
-      },
-      {
-        id: "obj-outro-dia",
-        titulo: "\"Me chama outro dia\"",
-        quando: "Registre a data no histórico do lead.",
-        categoria: "objecoes",
-        texto: () => `Combinado. Qual dia fica melhor para você? Eu te chamo nesse dia.`,
-      },
-      {
-        id: "obj-socio",
-        titulo: "\"Preciso falar com meu sócio\"",
-        quando: "",
-        categoria: "objecoes",
-        texto: () => `Faz sentido decidir juntos. Quer que eu te mande um resumo curto com o que está incluso e o valor, para você mostrar para ele?`,
-      },
-      {
-        id: "obj-instagram",
-        titulo: "\"Já divulgo pelo Instagram\"",
-        quando: "",
-        categoria: "objecoes",
-        texto: (c) => `O Instagram ajuda bastante com quem já segue vocês. O site aparece para quem pesquisa no Google e ainda não conhece ${c.empresa}.
+É isso que a gente deixa pronto. Posso mostrar como ficaria pra vocês?` },
 
-Os dois funcionam juntos: quem acha vocês no Google acaba seguindo no Instagram também.`,
-      },
-      {
-        id: "obj-nao-preciso",
-        titulo: "\"Não preciso de site\"",
-        quando: "",
-        categoria: "objecoes",
-        texto: (c) => `Entendo. Só uma curiosidade: quando alguém recebe indicação de vocês e pesquisa ${c.empresa} no Google, o que aparece?
+      // Está caro
+      { id: "obj-caro", grupo: "Está muito caro", titulo: "Entender", quando: "", categoria: "negociacao",
+        texto: () => `Entendo. Caro pelo valor em si ou pelo momento de vocês agora?` },
+      { id: "obj-caro-2", grupo: "Está muito caro", titulo: "Facilitar", quando: "", categoria: "negociacao",
+        texto: (c) => `Se for o momento, dá pra fazer ${c.parcelas}.
 
-O site ajuda muito nisso, a confirmar a indicação. Mas fica à vontade.`,
-      },
+E sem mensalidade: depois é só o domínio, R$ 40 por ano.` },
+
+      // Vou pensar
+      { id: "obj-pensar", grupo: "Vou pensar", titulo: "Perguntar", quando: "", categoria: "objecoes",
+        texto: () => `Claro, sem pressa! Ficou alguma dúvida sobre o site ou é mais sobre o valor?` },
+      { id: "obj-pensar-2", grupo: "Vou pensar", titulo: "Combinar retorno", quando: "", categoria: "objecoes",
+        texto: () => `Combinado. Posso chamar vocês daqui a uns dias pra saber o que decidiram?` },
+
+      // Vou ver com alguém
+      { id: "obj-socio", grupo: "Vou ver com alguém", titulo: "Ajudar a decidir", quando: "", categoria: "objecoes",
+        texto: () => `Faz sentido decidir junto! Querem que eu mande um resumo curto com o modelo e o valor pra mostrar?` },
+      { id: "obj-socio-2", grupo: "Vou ver com alguém", titulo: "Se oferecer", quando: "", categoria: "objecoes",
+        texto: () => `Fico no aguardo. Se surgir alguma dúvida, posso explicar direto pra pessoa também.` },
+
+      // Já divulgo pelo Instagram
+      { id: "obj-instagram", grupo: "Já divulgo pelo Instagram", titulo: "Perguntar", quando: "", categoria: "objecoes",
+        texto: (c) => `O Instagram é ótimo pra quem já segue vocês. E quem pesquisa ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""} no Google, consegue chegar até vocês?` },
+      { id: "obj-instagram-2", grupo: "Já divulgo pelo Instagram", titulo: "Mostrar a solução", quando: "", categoria: "objecoes",
+        texto: () => `O site pega justamente quem ainda não conhece vocês e leva pro WhatsApp e pro Instagram. Um completa o outro.` },
+
+      // Não usamos site / só Instagram
+      { id: "obj-nao-preciso", grupo: "Não usamos site, só Instagram", titulo: "Perguntar", quando: "", categoria: "objecoes",
+        texto: () => `Entendo. Por curiosidade: quando alguém recebe a indicação de vocês e procura no Google, o que aparece?` },
+      { id: "obj-nao-preciso-2", grupo: "Não usamos site, só Instagram", titulo: "Mostrar a solução", quando: "", categoria: "objecoes",
+        texto: () => `É aí que muita gente acaba indo no concorrente que aparece primeiro.
+
+O site resolve isso e manda a pessoa direto pro Instagram e WhatsApp de vocês.` },
+
+      // Já tenho alguém que cuida disso
+      { id: "obj-alguem", grupo: "Já tenho alguém que cuida disso", titulo: "Perguntar", quando: "", categoria: "objecoes",
+        texto: () => `Que bom! Essa pessoa cuida do site também ou mais das redes sociais?` },
+      { id: "obj-alguem-2", grupo: "Já tenho alguém que cuida disso", titulo: "Somar", quando: "", categoria: "objecoes",
+        texto: () => `Se for só das redes, o site soma com o trabalho dela: quem acha vocês no Google cai direto no WhatsApp.` },
+
+      // Sem dinheiro agora
+      { id: "obj-dinheiro", grupo: "Não tenho dinheiro agora", titulo: "Respeitar", quando: "", categoria: "objecoes",
+        texto: () => `Entendo, obrigado pela sinceridade. Qual mês seria melhor pra eu chamar vocês de novo?` },
+
+      // Me chama outro dia
+      { id: "obj-outro-dia", grupo: "Me chama outro dia", titulo: "Marcar", quando: "", categoria: "objecoes",
+        texto: () => `Combinado! Qual dia fica melhor? Eu chamo nesse dia.` },
     ],
   },
   {

@@ -1128,3 +1128,34 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--tinta-3)
   .grade-cartoes .cl-acoes .btn.icone:not(.zap) { width: 48px; height: 48px; min-height: 48px; border-radius: 14px; }
   .grade-cartoes .cl-acoes .btn.icone:not(.zap) svg { width: 22px; height: 22px; }
 }
+
+/* ---------- Abas da ficha (WhatsApp, Objeções, Follow-up, Ligação) ---------- */
+.ficha-abas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--sup-2); border: 1px solid var(--linha); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+.ficha-abas button { background: none; border: 0; border-radius: 10px; padding: 10px 4px; font-size: 14.5px; font-weight: 700; color: var(--suave); cursor: pointer; }
+.ficha-abas button.ativo { background: var(--tinta); color: #fff; }
+.chips-obj { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chips-obj .chip { font-size: 14px; padding: 8px 12px; }
+.falas { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.falas li { display: flex; gap: 12px; background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; padding: 12px 14px; }
+.falas b { display: block; font-size: 13px; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.falas p { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.fala-num { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--marca-texto-suave); color: var(--marca-texto); font-weight: 700; font-size: 13px; }
+.btn.ligar { width: 100%; justify-content: center; margin-bottom: 14px; }
+@media (max-width: 820px) {
+  .ficha-abas button { font-size: 13px; padding: 9px 2px; }
+}
+
+/* ---------- Estratégia (aba Scripts) ---------- */
+.estrategia { display: flex; flex-direction: column; gap: 16px; }
+.estrategia-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.estrategia-card { padding: 20px 22px; }
+.estrategia-card h2 { font-family: var(--f-titulo); font-size: 22px; margin: 0 0 14px; }
+.estrategia-card ol, .estrategia-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; counter-reset: e; }
+.estrategia-card ol li { counter-increment: e; display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; }
+.estrategia-card ol li::before { content: counter(e); grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--marca-texto-suave); color: var(--marca-texto); font-weight: 700; font-size: 13px; }
+.estrategia-card li b { font-size: 15.5px; }
+.estrategia-card li span { color: var(--suave); font-size: 14.5px; line-height: 1.4; }
+.estrategia-card ul li { padding-left: 14px; position: relative; }
+.estrategia-card ul li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--marca-texto); }
+.estrategia-card ul li span { color: var(--texto); }
+@media (max-width: 820px) { .estrategia-grade { grid-template-columns: 1fr; } }

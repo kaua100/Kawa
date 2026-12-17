@@ -9,12 +9,11 @@ import {
   linkInstagram,
   linkSite,
   linkTelefone,
-  mensagemPorId,
   passoAtual,
   proximoEfetivo,
-  proximoLembrete,
   reais,
   ROTEIROS,
+  ctxDoLead,
   sugerirPreco,
   sugestao,
   textoDaMensagem,
@@ -26,6 +25,7 @@ import { adicionarContato, alterarLead, excluirContato, excluirLead, salvarLead,
 import type { Lead, TipoContato } from "@/lib/types";
 import { BotaoMaps, BotaoZap, SeloTemperatura } from "./AcoesRapidas";
 import FormLead from "./FormLead";
+import { roteiroLigacao } from "@/lib/ligacao";
 import { IcFechar, IcFone, IcInsta, IcSite, IcVoltar, IcConversa, IcSites } from "./Icones";
 
 interface Props {
@@ -114,7 +114,7 @@ export default function FichaLead({ leadId, onFechar, onMensagens, onConversa, o
             )}
           </div>
 
-          <Roteiro key={`${lead.id}:${lead.contatos.length}:${lead.status}:${lead.roteiro}`} lead={lead} vendedor={vendedor} onMensagens={() => onMensagens(lead.id)} />
+          <Roteiro key={lead.id} lead={lead} vendedor={vendedor} onMensagens={() => onMensagens(lead.id)} />
 
           <div className="contatos-rapidos">
             <BotaoMaps lead={lead} />
@@ -187,104 +187,31 @@ export default function FichaLead({ leadId, onFechar, onMensagens, onConversa, o
   );
 }
 
-function Roteiro({ lead, vendedor, onMensagens }: { lead: Lead; vendedor: string; onMensagens: () => void }) {
-  const rota: RotaId = lead.roteiro ?? "conversa";
-  const atual = passoAtual(lead, rota);
-  const passos = ROTEIROS[rota].passos;
-  const sugerida = sugestao(lead).msg.id;
-  const noRoteiro = passos.findIndex((p) => p.msg === sugerida);
-  const [indice, setIndice] = useState(noRoteiro >= 0 ? noRoteiro : atual.indice);
-  const [extra, setExtra] = useState<string | null>(noRoteiro >= 0 ? null : sugerida);
-  const msgId = extra ?? passos[indice].msg;
-  const [texto, setTexto] = useState(() => textoDaMensagem(lead, msgId, vendedor));
+type AbaFicha = "whats" | "objecoes" | "follow" | "ligacao";
+const ABAS_FICHA: { id: AbaFicha; nome: string }[] = [
+  { id: "whats", nome: "WhatsApp" },
+  { id: "objecoes", nome: "Objeções" },
+  { id: "follow", nome: "Follow-up" },
+  { id: "ligacao", nome: "Ligação" },
+];
+
+function Roteiro({ lead, vendedor }: { lead: Lead; vendedor: string; onMensagens: () => void }) {
+  const [aba, setAba] = useState<AbaFicha>("whats");
   const prox = proximoEfetivo(lead);
-
-  const mostrar = (i: number | null, outro: string | null = null) => {
-    if (i !== null) setIndice(i);
-    setExtra(outro);
-    setTexto(textoDaMensagem(lead, outro ?? passos[i ?? indice].msg, vendedor));
-  };
-  const titulo = extra ? mensagemPorId(extra).msg.titulo.replaceAll('"', "") : `${indice + 1}. ${passos[indice].nome}`;
-
   return (
     <section className="roteiro">
-      <div className="roteiro-cab">
-        <div className="alternar peq" role="tablist" aria-label="Caminho da conversa">
-          {(Object.keys(ROTEIROS) as RotaId[]).map((r) => (
-            <button
-              key={r}
-              role="tab"
-              aria-selected={rota === r}
-              className={rota === r ? "ativo" : ""}
-              onClick={() => alterarLead(lead.id, (l) => ({ ...l, roteiro: r }))}
-            >
-              {ROTEIROS[r].nome}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <ol className="passos">
-        {passos.map((p, i) => {
-          const feito = atual.enviados.has(p.msg);
-          return (
-            <li key={p.msg}>
-              <button
-                className={`passo ${feito ? "feito" : ""} ${!extra && i === indice ? "agora" : ""}`}
-                onClick={() => mostrar(i)}
-                aria-current={!extra && i === indice ? "step" : undefined}
-              >
-                <span className="passo-num">{feito ? "✓" : i + 1}</span>
-                <span className="passo-nome">{p.nome}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-
-      <div className="passo-card">
-        <div className="passo-topo">
-          <b>{titulo}</b>
-        </div>
-        <textarea
-          className="msg-texto"
-          value={texto}
-          onChange={(e) => setTexto(e.target.value)}
-          rows={Math.min(10, texto.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 44)), 1))}
-          aria-label="Texto da mensagem"
-        />
-        <div className="proxima-acoes">
-          <BotaoZap lead={lead} msgId={msgId} texto={texto} rotulo="Enviar no WhatsApp" />
-          <button
-            className="btn"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(texto);
-                avisar("Copiado");
-              } catch {
-                avisar("Não foi possível copiar");
-              }
-            }}
-          >
-            Copiar
+      <div className="ficha-abas" role="tablist" aria-label="O que mandar">
+        {ABAS_FICHA.map((a) => (
+          <button key={a.id} role="tab" aria-selected={aba === a.id} className={aba === a.id ? "ativo" : ""} onClick={() => setAba(a.id)}>
+            {a.nome}
           </button>
-        </div>
-        <div className="passo-saidas">
-          <button className="btn peq" onClick={() => mostrar(null, proximoLembrete(lead))}>Não respondeu</button>
-          <select
-            className="sel peq"
-            value=""
-            onChange={(e) => e.target.value && mostrar(null, e.target.value)}
-            aria-label="Responder uma objeção"
-          >
-            <option value="">Respondeu com objeção...</option>
-            {ETAPAS.find((e) => e.id === "objecoes")!.mensagens.map((m) => (
-              <option key={m.id} value={m.id}>{m.titulo}</option>
-            ))}
-          </select>
-          <button className="btn peq" onClick={onMensagens}>Todas</button>
-        </div>
+        ))}
       </div>
+
+      {aba === "whats" && <AbaWhats key={`${lead.contatos.length}:${lead.status}:${lead.roteiro}`} lead={lead} vendedor={vendedor} />}
+      {aba === "objecoes" && <AbaObjecoes lead={lead} vendedor={vendedor} />}
+      {aba === "follow" && <AbaFollow lead={lead} vendedor={vendedor} />}
+      {aba === "ligacao" && <AbaLigacao lead={lead} vendedor={vendedor} />}
 
       <div className="agenda">
         <span>Chamar de novo</span>
@@ -298,6 +225,165 @@ function Roteiro({ lead, vendedor, onMensagens }: { lead: Lead; vendedor: string
         {prox && prox <= hojeISO() && <span className="tag amarelo">{prox < hojeISO() ? `Era ${dataCurta(prox)}` : "Hoje"}</span>}
       </div>
     </section>
+  );
+}
+
+/** Texto editável + enviar no WhatsApp + copiar. */
+function CartaoMsg({ lead, vendedor, msgId, titulo }: { lead: Lead; vendedor: string; msgId: string; titulo: string }) {
+  const [texto, setTexto] = useState(() => textoDaMensagem(lead, msgId, vendedor));
+  return (
+    <div className="passo-card">
+      <div className="passo-topo"><b>{titulo}</b></div>
+      <textarea
+        className="msg-texto"
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        rows={Math.min(9, texto.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 44)), 1))}
+        aria-label="Texto da mensagem"
+      />
+      <div className="proxima-acoes">
+        <BotaoZap lead={lead} msgId={msgId} texto={texto} rotulo="Enviar no WhatsApp" />
+        <button
+          className="btn"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(texto);
+              avisar("Copiado");
+            } catch {
+              avisar("Não foi possível copiar");
+            }
+          }}
+        >
+          Copiar
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function AbaWhats({ lead, vendedor }: { lead: Lead; vendedor: string }) {
+  const rota: RotaId = lead.roteiro ?? "conversa";
+  const atual = passoAtual(lead, rota);
+  const passos = ROTEIROS[rota].passos;
+  const sugerida = sugestao(lead).msg.id;
+  const noRoteiro = passos.findIndex((p) => p.msg === sugerida);
+  const [indice, setIndice] = useState(noRoteiro >= 0 ? noRoteiro : atual.indice);
+  const msgId = passos[Math.min(indice, passos.length - 1)].msg;
+  return (
+    <>
+      <div className="roteiro-cab">
+        <div className="alternar peq" role="tablist" aria-label="Caminho da conversa">
+          {(Object.keys(ROTEIROS) as RotaId[]).map((r) => (
+            <button key={r} role="tab" aria-selected={rota === r} className={rota === r ? "ativo" : ""} onClick={() => { setIndice(0); alterarLead(lead.id, (l) => ({ ...l, roteiro: r })); }}>
+              {ROTEIROS[r].nome}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ol className="passos">
+        {passos.map((p, i) => {
+          const feito = atual.enviados.has(p.msg);
+          return (
+            <li key={p.msg}>
+              <button className={`passo ${feito ? "feito" : ""} ${i === indice ? "agora" : ""}`} onClick={() => setIndice(i)} aria-current={i === indice ? "step" : undefined}>
+                <span className="passo-num">{feito ? "✓" : i + 1}</span>
+                <span className="passo-nome">{p.nome}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <CartaoMsg key={msgId} lead={lead} vendedor={vendedor} msgId={msgId} titulo={`${indice + 1}. ${passos[indice].nome}`} />
+    </>
+  );
+}
+
+const OBJECOES = ETAPAS.find((e) => e.id === "objecoes")!.mensagens;
+const GRUPOS_OBJ = [...new Set(OBJECOES.map((m) => m.grupo ?? m.titulo))];
+
+function AbaObjecoes({ lead, vendedor }: { lead: Lead; vendedor: string }) {
+  const [grupo, setGrupo] = useState(GRUPOS_OBJ[0]);
+  const passos = OBJECOES.filter((m) => (m.grupo ?? m.titulo) === grupo);
+  const [i, setI] = useState(0);
+  const enviados = new Set(lead.contatos.map((c) => c.msgId));
+  const m = passos[Math.min(i, passos.length - 1)];
+  return (
+    <>
+      <div className="chips-obj" role="listbox" aria-label="Objeção">
+        {GRUPOS_OBJ.map((g) => (
+          <button key={g} role="option" aria-selected={g === grupo} className={`chip ${g === grupo ? "ativo" : ""}`} onClick={() => { setGrupo(g); setI(0); }}>
+            “{g}”
+          </button>
+        ))}
+      </div>
+      {passos.length > 1 && (
+        <ol className="passos">
+          {passos.map((p, k) => (
+            <li key={p.id}>
+              <button className={`passo ${enviados.has(p.id) ? "feito" : ""} ${k === i ? "agora" : ""}`} onClick={() => setI(k)}>
+                <span className="passo-num">{enviados.has(p.id) ? "✓" : k + 1}</span>
+                <span className="passo-nome">{p.titulo}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+      <CartaoMsg key={m.id} lead={lead} vendedor={vendedor} msgId={m.id} titulo={passos.length > 1 ? `${i + 1}. ${m.titulo}` : m.titulo} />
+    </>
+  );
+}
+
+const FOLLOWS = ETAPAS.find((e) => e.id === "followup")!.mensagens;
+
+function AbaFollow({ lead, vendedor }: { lead: Lead; vendedor: string }) {
+  const enviados = new Set(lead.contatos.map((c) => c.msgId));
+  const [id, setId] = useState(() => FOLLOWS.find((f) => !enviados.has(f.id))?.id ?? FOLLOWS[0].id);
+  const m = FOLLOWS.find((f) => f.id === id)!;
+  return (
+    <>
+      <div className="chips-obj">
+        {FOLLOWS.map((f) => (
+          <button key={f.id} className={`chip ${f.id === id ? "ativo" : ""}`} onClick={() => setId(f.id)}>
+            {enviados.has(f.id) ? "✓ " : ""}{f.titulo}
+          </button>
+        ))}
+      </div>
+      <CartaoMsg key={m.id} lead={lead} vendedor={vendedor} msgId={m.id} titulo={m.titulo} />
+    </>
+  );
+}
+
+function AbaLigacao({ lead, vendedor }: { lead: Lead; vendedor: string }) {
+  const falas = roteiroLigacao(ctxDoLead(lead, vendedor));
+  const tel = linkTelefone(lead);
+  return (
+    <>
+      {tel ? (
+        <a className="btn prim grande ligar" href={tel}><IcFone /><span>Ligar para {lead.telefone}</span></a>
+      ) : (
+        <p className="dica">Sem telefone cadastrado.</p>
+      )}
+      <ol className="falas">
+        {falas.map((f, k) => (
+          <li key={f.titulo}>
+            <span className="fala-num">{k + 1}</span>
+            <div>
+              <b>{f.titulo}</b>
+              <p>{f.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <button
+        className="btn"
+        onClick={() => {
+          adicionarContato(lead.id, { data: new Date().toISOString(), tipo: "ligacao", resumo: "Ligou para o lead" });
+          avisar("Ligação registrada");
+        }}
+      >
+        Registrar que liguei
+      </button>
+    </>
   );
 }
 
