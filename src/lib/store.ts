@@ -87,8 +87,15 @@ export async function carregarDados(userId: string) {
     const agora = new Date().toISOString();
     supabase.from("leads").upsert(corrigidos.map((x) => ({ id: x.id, dados: x, atualizado_em: agora }))).then(({ error }) => erroAoSalvar(error));
   }
+  // Lead buscado que ficou 7 dias sem nenhum contato sai sozinho (de Leads e do Início).
+  const limite = new Date(Date.now() - 7 * 864e5).toISOString();
+  const vencidos = leads.filter((x) => x.status === "novo" && x.contatos.length === 0 && x.criadoEm && x.criadoEm < limite).map((x) => x.id);
+  if (vencidos.length) {
+    supabase.from("leads").delete().in("id", vencidos).then(({ error }) => erroAoSalvar(error));
+  }
+  const fora = new Set(vencidos);
   mudar({
-    leads,
+    leads: leads.filter((x) => !fora.has(x.id)),
     scripts: (s.data ?? []).map((r) => r.dados as Script),
     vendedor: c.data?.vendedor ?? "",
     apifyToken: c.data?.apify_token ?? "",

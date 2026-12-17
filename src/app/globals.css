@@ -1352,3 +1352,7 @@ body {
 
 .limpar-inicio { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 14px; color: var(--suave); font-weight: 700; }
 .limpar-inicio .btn { border: 1.5px solid #c5d4ef; background: #fff; color: #1d4ed8; font-weight: 800; padding: 10px 16px; }
+
+.limpar-inicio .btn.lixeira { border-color: #f3c1c3; color: #d4343b; background: #fff5f5; display: inline-flex; align-items: center; gap: 8px; }
+.limpar-inicio .btn.lixeira svg { width: 20px; height: 20px; }
+.limpar-inicio > span { font-size: 14.5px; }

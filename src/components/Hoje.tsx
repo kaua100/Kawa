@@ -4,11 +4,11 @@ import { PAISES } from "@/lib/paises";
 import { useMemo, useState } from "react";
 import { FASES, faseDoLead, oQueFazer, adiar, calcularMetricas, filaDeHoje, reais, sugerirPreco, sugestao, type ItemFila, valorTexto } from "@/lib/acoes";
 import { STATUS, segmentoPorId } from "@/lib/catalogo";
-import { limparInicio, useEstado } from "@/lib/store";
+import { excluirVariosLeads, limparInicio, useEstado } from "@/lib/store";
 import { avisar } from "@/lib/api";
 import { Avatar, BotaoMaps, BotaoZap, SeloTemperatura, corDoLead } from "./AcoesRapidas";
 import { ICONE_NICHO } from "@/lib/icones-nicho";
-import { IcAmanha } from "./Icones";
+import { IcAmanha, IcLixeira } from "./Icones";
 import { BarraFases } from "./Leads";
 import { FaixaInstalar } from "./Instalar";
 
@@ -46,16 +46,21 @@ export default function Hoje({ onAbrir, onBuscar, onFunil, onResultados }: { onA
 
       {fila.length > 0 && (
         <div className="limpar-inicio">
-          <span>{fila.length} {fila.length === 1 ? "lead" : "leads"} no Início</span>
+          <span>{fila.length} {fila.length === 1 ? "lead" : "leads"} no Início · sem contato em 7 dias sai sozinho</span>
           <button
-            className="btn"
+            className="btn lixeira"
+            aria-label="Limpar tudo do Início"
             onClick={() => {
-              if (!confirm(`Limpar o Início? Os ${fila.length} leads saem desta tela, mas continuam salvos em Leads.`)) return;
-              limparInicio(fila.map((i) => i.lead.id));
-              avisar("Início limpo. Os leads continuam em Leads.");
+              const nunca = fila.filter((x) => x.lead.contatos.length === 0).map((x) => x.lead.id);
+              const resto = fila.filter((x) => x.lead.contatos.length > 0).map((x) => x.lead.id);
+              const txt = `Limpar tudo do Início?\n\n${nunca.length} ${nunca.length === 1 ? "lead nunca chamado será excluído" : "leads nunca chamados serão excluídos"}.` + (resto.length ? `\n${resto.length} já ${resto.length === 1 ? "chamado sai" : "chamados saem"} do Início, mas ${resto.length === 1 ? "fica salvo" : "ficam salvos"} em Leads.` : "") + "\n\nNão dá para desfazer.";
+              if (!confirm(txt)) return;
+              excluirVariosLeads(nunca);
+              limparInicio(resto);
+              avisar("Início limpo");
             }}
           >
-            Limpar Início
+            <IcLixeira /> Limpar tudo
           </button>
         </div>
       )}
