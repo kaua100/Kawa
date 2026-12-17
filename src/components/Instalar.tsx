@@ -90,7 +90,7 @@ export function FaixaInstalar() {
   return (
     <>
       <div className="faixa-instalar">
-        <img src="/icone-192.png" alt="" width={44} height={44} />
+        <img src="/ms-logo-192.png" alt="" width={44} height={44} />
         <div>
           <b>Instale no celular</b>
           <small>Ícone na tela inicial</small>
