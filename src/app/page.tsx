@@ -281,7 +281,7 @@ function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (
         ) : rota.tela === "leads" || rota.tela === "funil" ? (
           <Leads key={rota.tela} onAbrir={abrirFicha} onBuscar={() => ir({ tela: "buscar" })} visaoInicial={rota.tela === "funil" ? "funil" : "lista"} />
         ) : rota.tela === "buscar" ? (
-          <BuscarLeads onImportados={() => ir({ tela: "hoje" })} onAbrir={abrirFicha} />
+          <BuscarLeads onImportados={() => ir({ tela: "hoje" })} onAbrir={abrirFicha} onConfig={() => ir({ tela: "config" })} />
         ) : rota.tela === "resultados" ? (
           <Resultados onAbrir={abrirFicha} />
         ) : rota.tela === "conversas" ? (

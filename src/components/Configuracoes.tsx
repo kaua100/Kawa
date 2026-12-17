@@ -7,10 +7,69 @@ import { avisar, postar } from "@/lib/api";
 import { tokenAtual } from "@/lib/supabase";
 import { atualizarZap, formatarFone, useZap } from "@/lib/zap";
 import { IcZap } from "./Icones";
+import { adicionarTokenApify, definirApifyToken, removerTokenApify, useEstado } from "@/lib/store";
+
+/** Contas da Apify usadas na busca de empresas. */
+function ContasApify() {
+  const { apifyToken, apifyTokens } = useEstado();
+  const [novoToken, setNovoToken] = useState("");
+  const [addAberto, setAddAberto] = useState(false);
+  return (
+    <section className="card pad apify-config">
+      <h2>Conectar Apify</h2>
+      <p className="dica">É a conta usada para buscar empresas no Google Maps. Toque numa conta para usar ela. Se uma ficar sem crédito, a busca passa para a próxima sozinha.</p>
+      <div className="contas">
+          <span className="contas-rot">Apify</span>
+          {apifyTokens.map((t) => (
+            <span key={t.id} className={`conta-chip ${t.token === apifyToken ? "ativo" : ""}`}>
+              <button type="button" onClick={() => definirApifyToken(t.token)} title="Usar esta conta">
+                {t.nome} <small>•••{t.token.slice(-4)}</small>
+              </button>
+              <button
+                type="button"
+                className="conta-x"
+                aria-label={`Remover ${t.nome}`}
+                onClick={() => confirm(`Remover ${t.nome}?`) && removerTokenApify(t.id)}
+              >
+                ×
+              </button>
+            </span>
+          ))}
+          {addAberto || !apifyTokens.length ? (
+            <span className="conta-add">
+              <input
+                type="password"
+                value={novoToken}
+                onChange={(e) => setNovoToken(e.target.value)}
+                placeholder="Cole o token apify_api_..."
+                autoComplete="off"
+                aria-label="Novo token da Apify"
+              />
+              <button
+                type="button"
+                className="btn peq prim"
+                disabled={!novoToken.trim()}
+                onClick={() => {
+                  adicionarTokenApify(novoToken);
+                  setNovoToken("");
+                  setAddAberto(false);
+                }}
+              >
+                Adicionar
+              </button>
+            </span>
+          ) : (
+            <button type="button" className="conta-mais" onClick={() => setAddAberto(true)}>+ Token</button>
+          )}
+        </div>
+    </section>
+  );
+}
 
 export default function Configuracoes({ onConversas }: { onConversas: () => void }) {
   return (
     <div className="config">
+      <ContasApify />
       <ConectarWhatsApp onConversas={onConversas} />
     </div>
   );

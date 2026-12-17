@@ -1418,3 +1418,12 @@ body {
 @media (max-width: 560px) { .sm-lead .termo-pill { display: none; } .sm-lead-valor { font-size: 15px; } }
 
 .cancelar-busca { border: 1.5px solid #f3c1c3 !important; background: #fff5f5 !important; color: #d4343b !important; font-weight: 800; min-height: 50px; padding: 12px 18px; }
+
+/* Botão de buscar grande e azul */
+.botao-buscar { flex: 1 1 100%; width: 100%; min-height: 64px; font-size: 19px !important; font-weight: 800; border-radius: 16px !important; border: 0 !important; color: #fff !important; background: linear-gradient(120deg, #1d4ed8, #2f7bff) !important; box-shadow: 0 14px 30px -12px rgba(29, 78, 216, .7); }
+.botao-buscar:disabled { opacity: .9; }
+.busca-pe { flex-wrap: wrap; }
+.aviso-apify { width: 100%; text-align: left; border: 1.5px dashed #93b4f5; background: #eef4ff; color: #1d4ed8; font-weight: 700; font-size: 15px; border-radius: 14px; padding: 14px 16px; cursor: pointer; }
+.apify-config { margin-bottom: 16px; }
+.apify-config h2 { margin: 0 0 6px; font-family: var(--f-titulo); }
+.apify-config .contas { margin-top: 12px; }

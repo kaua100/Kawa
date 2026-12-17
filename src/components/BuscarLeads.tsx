@@ -7,7 +7,7 @@ import { NICHOS_EM_ALTA, SEGMENTOS, SERVICOS, TERMO_MAPS, detectarSegmento, segm
 import { telefoneWhatsApp } from "@/lib/prontas";
 import { LISTA_PAISES, PAISES, termoDeBusca, type PaisId } from "@/lib/paises";
 import { enviarPeloZap, useZap } from "@/lib/zap";
-import { adicionarTokenApify, definirApifyToken, novoId, removerTokenApify, salvarLead, salvarVariosLeads, useEstado } from "@/lib/store";
+import { definirApifyToken, novoId, salvarLead, salvarVariosLeads, useEstado } from "@/lib/store";
 import type { Lead, SegmentoId, ServicoId } from "@/lib/types";
 import type { Encontrado } from "@/app/api/apify/status/route";
 import { SeloTemperatura, corDoLead } from "./AcoesRapidas";
@@ -60,7 +60,7 @@ const quandoCurto = (iso: string) => {
     : d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 };
 
-export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: () => void; onAbrir: (leadId: string) => void }) {
+export default function BuscarLeads({ onImportados, onAbrir, onConfig }: { onImportados: () => void; onAbrir: (leadId: string) => void; onConfig: () => void }) {
   const { leads, apifyToken, apifyTokens, vendedor } = useEstado();
   const integ = useIntegracoes();
   const zap = useZap();
@@ -120,8 +120,6 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
   const [maximo, setMaximo] = useState(20);
   const [contatos, setContatos] = useState(false);
   const [servico, setServico] = useState<ServicoId>("site");
-  const [novoToken, setNovoToken] = useState("");
-  const [addAberto, setAddAberto] = useState(false);
 
   const [rodando, setRodando] = useState(false);
   const [segundos, setSegundos] = useState(0);
@@ -390,7 +388,7 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
 
       <form
         className="card pad busca-form"
-        onSubmit={(e) => { e.preventDefault(); if (temToken) buscar(); else setErro("Adicione um token da Apify."); }}
+        onSubmit={(e) => { e.preventDefault(); if (temToken) buscar(); else setErro("Conecte a Apify nas Configurações (engrenagem)."); }}
       >
         <div className="grade g3">
           <label className="campo">
@@ -444,7 +442,7 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
           Buscar só empresas sem site
         </label>
         <div className="busca-pe">
-          <button className="btn prim grande" type="submit" disabled={rodando}>
+          <button className="btn prim grande botao-buscar" type="submit" disabled={rodando}>
             {rodando ? `Buscando ${segmentoPorId(segmento).plural}... ${segundos}s` : `Buscar ${segmentoPorId(segmento).plural}`}
           </button>
           {rodando && (
@@ -456,50 +454,11 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
           {erro && <span className="erro" style={{ margin: 0 }}>{erro}</span>}
         </div>
 
-        <div className="contas">
-          <span className="contas-rot">Apify</span>
-          {apifyTokens.map((t) => (
-            <span key={t.id} className={`conta-chip ${t.token === apifyToken ? "ativo" : ""}`}>
-              <button type="button" onClick={() => definirApifyToken(t.token)} title="Usar esta conta">
-                {t.nome} <small>•••{t.token.slice(-4)}</small>
-              </button>
-              <button
-                type="button"
-                className="conta-x"
-                aria-label={`Remover ${t.nome}`}
-                onClick={() => confirm(`Remover ${t.nome}?`) && removerTokenApify(t.id)}
-              >
-                ×
-              </button>
-            </span>
-          ))}
-          {addAberto || !apifyTokens.length ? (
-            <span className="conta-add">
-              <input
-                type="password"
-                value={novoToken}
-                onChange={(e) => setNovoToken(e.target.value)}
-                placeholder="Cole o token apify_api_..."
-                autoComplete="off"
-                aria-label="Novo token da Apify"
-              />
-              <button
-                type="button"
-                className="btn peq prim"
-                disabled={!novoToken.trim()}
-                onClick={() => {
-                  adicionarTokenApify(novoToken);
-                  setNovoToken("");
-                  setAddAberto(false);
-                }}
-              >
-                Adicionar
-              </button>
-            </span>
-          ) : (
-            <button type="button" className="conta-mais" onClick={() => setAddAberto(true)}>+ Token</button>
-          )}
-        </div>
+        {!temToken && (
+          <button type="button" className="aviso-apify" onClick={onConfig}>
+            Conecte sua conta da Apify nas Configurações (engrenagem) para buscar ›
+          </button>
+        )}
       </form>
 
       {pesquisas.length > 0 && (
