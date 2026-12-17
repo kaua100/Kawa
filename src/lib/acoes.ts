@@ -341,12 +341,12 @@ export const qualificarLead = (l: Lead) => qualificar(l);
 
 /* ---------- Sugestão de preço ---------- */
 
-/** Faixa de preço por serviço (R$). Tudo entre R$ 700 e R$ 2.500. */
+/** Faixa de preço por serviço (R$). Tudo entre R$ 700 e R$ 1.100 (+ R$ 40/ano do domínio, sem mensalidade). */
 export const PRECO_BASE: Record<Lead["servicoInteresse"], { min: number; max: number; mensal?: boolean; nota: string }> = {
-  "landing-page": { min: 700, max: 1200, nota: "landing page" },
-  site: { min: 700, max: 1800, nota: "site institucional" },
-  "loja-virtual": { min: 1200, max: 2500, nota: "loja virtual" },
-  sistema: { min: 900, max: 2200, nota: "agenda online" },
+  "landing-page": { min: 700, max: 1000, nota: "landing page" },
+  site: { min: 700, max: 1100, nota: "site institucional" },
+  "loja-virtual": { min: 900, max: 1100, nota: "loja virtual" },
+  sistema: { min: 800, max: 1100, nota: "agenda online" },
   "trafego-pago": { min: 700, max: 1200, mensal: true, nota: "gestão mensal de anúncios" },
 };
 
@@ -374,19 +374,20 @@ export interface Preco {
 const arredondar = (v: number) => Math.round(v / 50) * 50;
 
 /**
- * Quanto cobrar por esse lead, entre R$ 700 e R$ 2.500.
+ * Quanto cobrar por esse lead, entre R$ 700 e R$ 1.100.
  * O potencial (0 a 100%) posiciona o preço dentro da faixa do serviço:
  * nicho, cidade grande, tamanho do negócio no Google, reputação e Instagram.
  */
 export function sugerirPreco(lead: Lead): Preco {
   const base = PRECO_BASE[lead.servicoInteresse];
   const fatores: string[] = [];
-  let pot = 0.1;
+  let pot = 0;
 
+  // o nicho pesa mais: é o que mais diz quanto o cliente pode pagar
   const nicho = POTENCIAL[lead.segmento] ?? 2;
-  if (nicho === 3) { pot += 0.35; fatores.push("nicho de ticket alto"); }
-  else if (nicho === 2) { pot += 0.2; fatores.push("nicho de ticket médio"); }
-  else { pot += 0.05; fatores.push("nicho de ticket baixo"); }
+  if (nicho === 3) { pot += 0.5; fatores.push("nicho de ticket alto"); }
+  else if (nicho === 2) { pot += 0.3; fatores.push("nicho de ticket médio"); }
+  else { pot += 0.1; fatores.push("nicho de ticket baixo"); }
 
   if (CIDADES_GRANDES.some((c) => lead.cidade.toLowerCase().includes(c))) { pot += 0.15; fatores.push("cidade grande"); }
 
@@ -399,7 +400,7 @@ export function sugerirPreco(lead: Lead): Preco {
 
   pot = Math.max(0, Math.min(1, pot));
   const pais = paisDoLead(lead);
-  const sugerido = precoNoPais(Math.min(2500, Math.max(700, arredondar(base.min + (base.max - base.min) * pot))), pais);
+  const sugerido = precoNoPais(Math.min(1100, Math.max(700, arredondar(base.min + (base.max - base.min) * pot))), pais);
   return {
     sugerido,
     min: precoNoPais(base.min, pais),

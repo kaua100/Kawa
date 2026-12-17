@@ -128,7 +128,13 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
   const [encontrados, setEncontrados] = useState<Encontrado[] | null>(null);
   const [segBusca, setSegBusca] = useState<SegmentoId>("odontologia");
   const [marcados, setMarcados] = useState<Set<number>>(new Set());
-  const [soSemSite, setSoSemSite] = useState(false);
+  const [soSemSite, setSoSemSiteRaw] = useState(() => {
+    try { return localStorage.getItem("mindstrat:so-sem-site") !== "0"; } catch { return true; }
+  });
+  const setSoSemSite = (v: boolean) => {
+    setSoSemSiteRaw(v);
+    try { localStorage.setItem("mindstrat:so-sem-site", v ? "1" : "0"); } catch {}
+  };
   const [temp, setTemp] = useState<"" | Temperatura>("");
   const [aberto, setAberto] = useState<number | null>(null);
   const [pesquisas, setPesquisas] = useState<PesquisaSalva[]>([]);
@@ -321,7 +327,7 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
     const agora = new Date().toISOString();
     const novos: Lead[] = [...marcados]
       .map((i) => encontrados[i])
-      .filter((e) => e && !jaCadastrados.has(chave(e.nome, e.telefone)))
+      .filter((e) => e && (!soSemSite || !e.site) && !jaCadastrados.has(chave(e.nome, e.telefone)))
       .map((e) => paraLead(e, agora));
     if (!novos.length) return avisar("Nada novo para importar");
     salvarVariosLeads(novos);
@@ -403,6 +409,10 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
             Lista de cidades: <a href="https://github.com/dr5hn/countries-states-cities-database" target="_blank" rel="noopener noreferrer">countries-states-cities-database</a> (licença ODbL)
           </small>
         )}
+        <label className="check" style={{ marginTop: 10 }}>
+          <input type="checkbox" checked={soSemSite} onChange={(e) => setSoSemSite(e.target.checked)} />
+          Buscar só empresas sem site
+        </label>
         <div className="busca-pe">
           <button className="btn prim grande" type="submit" disabled={rodando}>
             {rodando ? `Buscando ${segmentoPorId(segmento).plural}... ${segundos}s` : `Buscar ${segmentoPorId(segmento).plural}`}

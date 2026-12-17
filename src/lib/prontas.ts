@@ -343,8 +343,10 @@ Na prática: mais gente vos encontra, confia mais e contacta-vos para avançar.`
 Já inclui:
 • Site completo, funcionando no celular e no computador
 • Domínio próprio (${c.site_})
-• Hospedagem do primeiro ano
+• Hospedagem
 • Ajustes até ficar do jeito de vocês
+
+Sem mensalidade. Depois, só R$ 40 por ano para renovar o domínio.
 
 Fica pronto em até 7 dias. Posso dar andamento?`,
         trad: {
