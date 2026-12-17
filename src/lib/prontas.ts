@@ -607,32 +607,31 @@ Dá uma lida com calma e me fala o que achou. Se preferir, te explico por áudio
       },
       {
         id: "obj-sem-retorno-1",
-        titulo: "\"Já tive site e não deu retorno\" (1/3)",
-        quando: "Primeira parte.",
+        titulo: "\"Já tive site e não deu retorno\" (1/2)",
+        quando: "Primeira resposta.",
         categoria: "objecoes",
-        texto: () => `Entendo, isso acontece bastante.
-
-O site sozinho não traz cliente. Ele precisa estar bem posicionado pra aparecer quando alguém procura o serviço de vocês no Google.`,
+        texto: (c) => `Entendo${c.vc}. Mas por curiosidade, quando você investiu no site, existia alguma estratégia para atrair clientes até ele ou foi feita apenas a criação da página?`,
       },
       {
         id: "obj-sem-retorno-2",
-        titulo: "\"Já tive site e não deu retorno\" (2/3)",
+        titulo: "\"Já tive site e não deu retorno\" (2/2)",
         quando: "Logo depois da primeira.",
         categoria: "objecoes",
-        texto: (c) => `Na maioria das vezes falta o que fica por trás:
-• SEO local, pra aparecer em quem busca ${c.termo}${c.cidade ? ` em ${c.cidade}` : " na região"}
-• Perfil do Google ligado ao site
-• Domínio próprio
-• Google Search Console e Analytics, pra acompanhar quem entra e de onde vem`,
+        texto: () => `Pergunto isso porque existem dois problemas bem diferentes: ter um site que ninguém encontra e ter um site que recebe visitantes, mas não consegue convertê-los em clientes.
+
+Antes de te recomendar um novo investimento, gostaria de entender o que deu errado no anterior. Afinal, não faz sentido você pagar duas vezes pelo mesmo problema.`,
       },
       {
         id: "obj-sem-retorno-3",
-        titulo: "\"Já tive site e não deu retorno\" (3/3)",
-        quando: "Fechando a explicação.",
+        titulo: "\"Já tive site e não deu retorno\": o que faltou",
+        quando: "Se disserem que foi só a criação da página.",
         categoria: "objecoes",
-        texto: () => `E junto disso, um pouco de divulgação no Instagram e no Google. Site bem feito, bem posicionado e com divulgação é o que traz retorno.
+        texto: (c) => `Então provavelmente faltou o que fica por trás:
+• SEO local, pra aparecer em quem busca ${c.termo}${c.cidade ? ` em ${c.cidade}` : " na região"}
+• Perfil do Google ligado ao site
+• Google Search Console e Analytics, pra acompanhar quem entra
 
-Posso mostrar como a gente faria no caso de vocês?`,
+Junto com um pouco de divulgação, é isso que traz retorno. Posso mostrar como a gente faria no caso de vocês?`,
       },
       {
         id: "obj-interesse",
