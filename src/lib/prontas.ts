@@ -332,11 +332,11 @@ Fica pronto e online em até 4 dias úteis.`,
         titulo: "Passar o valor",
         quando: "Se perguntarem o valor.",
         categoria: "fechamento",
-        texto: (c) => `Conseguimos uma condição especial pra vocês: o investimento para deixar tudo pronto é de ${c.preco} no Pix ou ${c.parcelas}.
+        texto: (c) => `Pra vocês, consigo deixar tudo pronto por ${c.preco} no Pix ou ${c.parcelas}.
 
-A hospedagem já vai junto e não tem mensalidade. Depois, só o domínio, que é R$ 40 por ano.
+Sem mensalidade, só o domínio: R$ 40 por ano.
 
-Se gostarem, a gente já pode dar andamento e iniciar o projeto.`,
+Se gostarem, já damos andamento.`,
         trad: {
           en: (c) => `To get everything ready, the investment is ${c.preco}, one-time (50% to start, 50% when it's live).
 
