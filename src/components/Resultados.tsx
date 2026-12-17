@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { calcularMetricas, inicioPeriodo, reais, sugerirPreco, type Periodo } from "@/lib/acoes";
 import { paisDoLead } from "@/lib/paises";
 import type { Lead } from "@/lib/types";
@@ -8,17 +8,23 @@ import { segmentoPorId } from "@/lib/catalogo";
 import { useEstado } from "@/lib/store";
 
 const PERIODOS: { id: Periodo; nome: string }[] = [
-  { id: "semana", nome: "Esta semana" },
-  { id: "mes", nome: "Este mês" },
-  { id: "tudo", nome: "Desde o início" },
+  { id: "hoje", nome: "Hoje" },
+  { id: "semana", nome: "Semana" },
+  { id: "mes", nome: "Mês" },
 ];
 
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "0%");
 
 export default function Resultados() {
   const { leads } = useEstado();
-  const [periodo, setPeriodo] = useState<Periodo>("mes");
-  const m = useMemo(() => calcularMetricas(leads, periodo), [leads, periodo]);
+  const [periodo, setPeriodo] = useState<Periodo>("hoje");
+  // Vira o dia com o app aberto: zera sozinho.
+  const [dia, setDia] = useState(() => new Date().toDateString());
+  useEffect(() => {
+    const t = setInterval(() => setDia(new Date().toDateString()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+  const m = useMemo(() => calcularMetricas(leads, periodo), [leads, periodo, dia]);
   const maxDia = Math.max(1, ...m.porDia.map((d) => d.mensagens));
 
   const etapas = [
@@ -29,7 +35,7 @@ export default function Resultados() {
     { nome: "Fechados", valor: m.fechados, extra: pct(m.fechados, m.chamados) },
   ];
   const topo = Math.max(1, etapas[0].valor);
-  const sit = useMemo(() => situacoes(leads, periodo), [leads, periodo]);
+  const sit = useMemo(() => situacoes(leads, periodo), [leads, periodo, dia]);
   const decididos = sit.fechado.qtd + sit.perdido.qtd;
 
   return (
@@ -48,9 +54,9 @@ export default function Resultados() {
 
       <section className="faturado">
         <div>
-          <span className="faturado-rot">Faturado</span>
+          <span className="faturado-rot">Faturado {periodo === "hoje" ? "hoje" : periodo === "semana" ? "na semana" : "no mês"}</span>
           <strong className="faturado-valor">{reais(m.faturado)}</strong>
-          <span className="dica">{m.fechados ? `${m.fechados} ${m.fechados === 1 ? "fechado" : "fechados"}, média de ${reais(m.ticketMedio)}` : "Nenhum fechado ainda"}</span>
+          <span className="dica">{m.fechados ? `${m.fechados} ${m.fechados === 1 ? "fechado" : "fechados"}, média de ${reais(m.ticketMedio)}` : periodo === "hoje" ? "Nenhum fechado hoje" : periodo === "semana" ? "Nenhum fechado nesta semana" : "Nenhum fechado neste mês"}</span>
         </div>
         <div className="faturado-lado">
           <span className="faturado-rot">Em negociação</span>

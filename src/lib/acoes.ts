@@ -431,11 +431,12 @@ export const valorTexto = (lead: Lead, v: number) => (paisDoLead(lead).id === "B
 
 /* ---------- Métricas ---------- */
 
-export type Periodo = "semana" | "mes" | "tudo";
+export type Periodo = "hoje" | "semana" | "mes" | "tudo";
 
 export function inicioPeriodo(p: Periodo): string {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
+  if (p === "hoje") return d.toISOString();
   if (p === "semana") d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   else if (p === "mes") d.setDate(1);
   else return "";
@@ -487,7 +488,7 @@ export function calcularMetricas(leads: Lead[], periodo: Periodo): Metricas {
       n(l.segmento).fechados++;
       if (emReais) n(l.segmento).faturado += l.valor ?? 0;
     }
-    if (emReais && (l.status === "interessado" || l.status === "reuniao" || l.status === "proposta")) {
+    if (emReais && (l.status === "interessado" || l.status === "reuniao" || l.status === "proposta") && noPeriodo(m[l.status] ?? l.criadoEm)) {
       emNegociacao += l.valor ?? sugerirPreco(l).sugerido;
     }
   }

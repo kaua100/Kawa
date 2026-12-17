@@ -114,7 +114,8 @@ async function gravarLead(lead: Lead) {
 function carimbar(lead: Lead): Lead {
   const antes = estado.leads.find((l) => l.id === lead.id);
   const marcos = { ...(lead.marcos ?? {}) };
-  if (!marcos[lead.status] && (!antes || antes.status !== lead.status || !antes.marcos?.[lead.status])) {
+  // Mudou de situação: vale a data de agora (assim as métricas do dia contam certo).
+  if ((antes && antes.status !== lead.status) || !marcos[lead.status]) {
     marcos[lead.status] = new Date().toISOString();
   }
   if (lead.contatos.length && !marcos.contatado) marcos.contatado = lead.contatos[0].data;
