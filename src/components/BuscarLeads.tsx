@@ -178,6 +178,8 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
   }
 
   const jaCadastrados = useMemo(() => new Set(leads.map((l) => chave(l.empresa, l.telefone))), [leads]);
+  /** Empresas com quem você já falou (mandou mensagem pelo painel). Essas somem da busca. */
+  const jaContatados = useMemo(() => new Set(leads.filter((l) => l.contatos.length > 0).map((l) => chave(l.empresa, l.telefone))), [leads]);
   const temToken = Boolean(apifyTokens.length || integ.apify);
 
   const avaliados = useMemo(
@@ -191,9 +193,9 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
     [encontrados, segBusca],
   );
   const lista = avaliados.filter(
-    ({ e, q }) => (!soSemSite || !e.site) && (!temp || q.temperatura === temp) && (mostrarJa || !jaCadastrados.has(chave(e.nome, e.telefone))),
+    ({ e, q }) => (!soSemSite || !e.site) && (!temp || q.temperatura === temp) && (mostrarJa || !jaContatados.has(chave(e.nome, e.telefone))),
   );
-  const qtdJa = avaliados.filter(({ e }) => jaCadastrados.has(chave(e.nome, e.telefone))).length;
+  const qtdJa = avaliados.filter(({ e }) => jaContatados.has(chave(e.nome, e.telefone))).length;
   const contagem = (t: Temperatura) => avaliados.filter((x) => x.q.temperatura === t).length;
 
   function escolherNicho(s: SegmentoId) {
@@ -512,9 +514,9 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
               Só sem site
             </label>
             {qtdJa > 0 && (
-              <label className="check" title="Empresas que já estão nos seus leads">
+              <label className="check" title="Empresas para quem você já mandou mensagem">
                 <input type="checkbox" checked={mostrarJa} onChange={(e) => setMostrarJa(e.target.checked)} />
-                Mostrar {qtdJa} já prospectad{qtdJa === 1 ? "a" : "as"}
+                Mostrar {qtdJa} já contatad{qtdJa === 1 ? "a" : "as"}
               </label>
             )}
             <span style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
