@@ -11,6 +11,7 @@ const PERIODOS: { id: Periodo; nome: string }[] = [
   { id: "hoje", nome: "Hoje" },
   { id: "semana", nome: "Semana" },
   { id: "mes", nome: "Mês" },
+  { id: "tudo", nome: "Tudo" },
 ];
 
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "0%");
@@ -54,9 +55,9 @@ export default function Resultados() {
 
       <section className="faturado">
         <div>
-          <span className="faturado-rot">Faturado {periodo === "hoje" ? "hoje" : periodo === "semana" ? "na semana" : "no mês"}</span>
+          <span className="faturado-rot">Faturado {periodo === "hoje" ? "hoje" : periodo === "semana" ? "na semana" : periodo === "mes" ? "no mês" : "no total"}</span>
           <strong className="faturado-valor">{reais(m.faturado)}</strong>
-          <span className="dica">{m.fechados ? `${m.fechados} ${m.fechados === 1 ? "fechado" : "fechados"}, média de ${reais(m.ticketMedio)}` : periodo === "hoje" ? "Nenhum fechado hoje" : periodo === "semana" ? "Nenhum fechado nesta semana" : "Nenhum fechado neste mês"}</span>
+          <span className="dica">{m.fechados ? `${m.fechados} ${m.fechados === 1 ? "fechado" : "fechados"}, média de ${reais(m.ticketMedio)}` : periodo === "hoje" ? "Nenhum fechado hoje" : periodo === "semana" ? "Nenhum fechado nesta semana" : periodo === "mes" ? "Nenhum fechado neste mês" : "Nenhum fechado ainda"}</span>
         </div>
         <div className="faturado-lado">
           <span className="faturado-rot">Em negociação</span>
