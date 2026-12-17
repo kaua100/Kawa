@@ -34,7 +34,7 @@ export interface CtxZap {
   avaliacoes: number | null;
   lingua: Lingua;
   pais: Pais;
-  site_: string; // "www.clinicasorriso.com.br" / "www.clinicasorriso.com"
+  site_: string; // "clinicasorriso . com . br" (sem virar link no WhatsApp)
   insta: boolean; // lead tem Instagram
   ref: string; // "o consultório", "a barbearia"... (como chamar o negócio)
 }
@@ -105,7 +105,8 @@ export function contextoZap(lead: Lead, vendedor: string, preco?: number): CtxZa
     ...notaGoogle(lead),
     lingua,
     pais,
-    site_: `www.${dominio}${pais.tld}`,
+    // com espaço nos pontos para o WhatsApp não transformar em link: "clinicasorriso . com . br"
+    site_: `${dominio}${pais.tld}`.split(".").join(" . "),
     insta: !!(lead.instagram || "").trim(),
     ref: REF[lead.segmento] ?? "a empresa",
   };
