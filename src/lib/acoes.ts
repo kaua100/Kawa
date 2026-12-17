@@ -373,6 +373,14 @@ export interface Preco {
 
 const arredondar = (v: number) => Math.round(v / 50) * 50;
 
+/** Valor "quebrado" (ex.: 747, 787, 837) em vez de redondo, sempre entre 707 e 897. Muda um pouco de lead para lead. */
+function valorQuebrado(v: number, semente: string) {
+  let h = 0;
+  for (const ch of semente) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const dezena = Math.floor(v / 10) * 10 + ((h % 3) - 1) * 10; // ±10
+  return Math.min(897, Math.max(707, dezena + 7));
+}
+
 /**
  * Quanto cobrar por esse lead, entre R$ 700 e R$ 900.
  * O potencial (0 a 100%) posiciona o preço dentro da faixa do serviço:
@@ -400,7 +408,8 @@ export function sugerirPreco(lead: Lead): Preco {
 
   pot = Math.max(0, Math.min(1, pot));
   const pais = paisDoLead(lead);
-  const sugerido = precoNoPais(Math.min(900, Math.max(700, arredondar(base.min + (base.max - base.min) * pot))), pais);
+  const bruto = Math.min(900, Math.max(700, base.min + (base.max - base.min) * pot));
+  const sugerido = pais.id === "BR" ? valorQuebrado(bruto, lead.id || lead.empresa) : precoNoPais(arredondar(bruto), pais);
   return {
     sugerido,
     min: precoNoPais(base.min, pais),
