@@ -142,6 +142,8 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
   const [pesquisas, setPesquisas] = useState<PesquisaSalva[]>([]);
   const [atual, setAtual] = useState<string | null>(null);
   const parar = useRef(false);
+  const cancelados = useRef(new Set<string>());
+  const cancelouAntes = useRef(false);
 
   // Ao abrir a tela: recupera as pesquisas salvas e continua uma busca que ainda estava rodando.
   useEffect(() => {
@@ -219,6 +221,7 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
     setRodando(true);
     setSegundos(0);
     parar.current = false;
+    cancelouAntes.current = false;
     const inicio = Date.now();
     const relogio = setInterval(() => setSegundos(Math.round((Date.now() - inicio) / 1000)), 1000);
     try {
@@ -243,6 +246,12 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
           throw e;
         }
       }
+      if (cancelouAntes.current) {
+        // Cancelou enquanto a busca começava: para ela na Apify também.
+        postar("/api/apify/cancelar", { runId, token: usado }).catch(() => {});
+        clearInterval(relogio);
+        return;
+      }
       if (usado && usado !== apifyToken) definirApifyToken(usado);
       const pend: Pendente = { pais: paisSel, runId, token: usado, segBusca: segmento, local, inicio };
       gravar(K_PENDENTE, pend);
@@ -259,9 +268,9 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
   async function acompanhar(pend: Pendente) {
     const relogio = setInterval(() => setSegundos(Math.round((Date.now() - pend.inicio) / 1000)), 1000);
     try {
-      while (!parar.current) {
+      while (!parar.current && !cancelados.current.has(pend.runId)) {
         await new Promise((r) => setTimeout(r, 5000));
-        if (parar.current) return;
+        if (parar.current || cancelados.current.has(pend.runId)) return;
         const r = await postar<{ status: string; erro?: string; encontrados?: Encontrado[] }>("/api/apify/status", { runId: pend.runId, token: pend.token });
         if (r.status === "pronto") {
           const nova: PesquisaSalva = {
@@ -288,6 +297,20 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
       clearInterval(relogio);
       if (!parar.current) setRodando(false);
     }
+  }
+
+  function cancelarBusca() {
+    const pend = ler<Pendente | null>(K_PENDENTE, null);
+    if (pend?.runId) {
+      cancelados.current.add(pend.runId);
+      postar("/api/apify/cancelar", { runId: pend.runId, token: pend.token }).catch(() => {});
+    } else {
+      cancelouAntes.current = true;
+    }
+    gravar(K_PENDENTE, null);
+    setRodando(false);
+    setSegundos(0);
+    avisar("Busca cancelada");
   }
 
   function paraLead(e: Encontrado, agora = new Date().toISOString()): Lead {
@@ -424,6 +447,11 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
           <button className="btn prim grande" type="submit" disabled={rodando}>
             {rodando ? `Buscando ${segmentoPorId(segmento).plural}... ${segundos}s` : `Buscar ${segmentoPorId(segmento).plural}`}
           </button>
+          {rodando && (
+            <button type="button" className="btn cancelar-busca" onClick={cancelarBusca}>
+              Cancelar busca
+            </button>
+          )}
           {rodando && <span className="dica">Leva de 1 a 3 minutos</span>}
           {erro && <span className="erro" style={{ margin: 0 }}>{erro}</span>}
         </div>
