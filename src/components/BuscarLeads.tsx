@@ -136,6 +136,7 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
     try { localStorage.setItem("mindstrat:so-sem-site", v ? "1" : "0"); } catch {}
   };
   const [temp, setTemp] = useState<"" | Temperatura>("");
+  const [mostrarJa, setMostrarJa] = useState(false);
   const [aberto, setAberto] = useState<number | null>(null);
   const [pesquisas, setPesquisas] = useState<PesquisaSalva[]>([]);
   const [atual, setAtual] = useState<string | null>(null);
@@ -189,7 +190,10 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
         .sort((a, b) => b.q.pontos - a.q.pontos),
     [encontrados, segBusca],
   );
-  const lista = avaliados.filter(({ e, q }) => (!soSemSite || !e.site) && (!temp || q.temperatura === temp));
+  const lista = avaliados.filter(
+    ({ e, q }) => (!soSemSite || !e.site) && (!temp || q.temperatura === temp) && (mostrarJa || !jaCadastrados.has(chave(e.nome, e.telefone))),
+  );
+  const qtdJa = avaliados.filter(({ e }) => jaCadastrados.has(chave(e.nome, e.telefone))).length;
   const contagem = (t: Temperatura) => avaliados.filter((x) => x.q.temperatura === t).length;
 
   function escolherNicho(s: SegmentoId) {
@@ -507,6 +511,12 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
               <input type="checkbox" checked={soSemSite} onChange={(e) => setSoSemSite(e.target.checked)} />
               Só sem site
             </label>
+            {qtdJa > 0 && (
+              <label className="check" title="Empresas que já estão nos seus leads">
+                <input type="checkbox" checked={mostrarJa} onChange={(e) => setMostrarJa(e.target.checked)} />
+                Mostrar {qtdJa} já prospectad{qtdJa === 1 ? "a" : "as"}
+              </label>
+            )}
             <span style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
               <button className="btn peq" onClick={() => marcarVisiveis(true)}>Marcar todas</button>
               <button className="btn peq" onClick={() => marcarVisiveis(false)}>Desmarcar</button>
