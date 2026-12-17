@@ -250,17 +250,17 @@ A dúvida é porque reparei que ${c.siteStatus === "nao-encontrado" ? "ainda nã
         categoria: "whatsapp",
         texto: (c) => `Tenho uma ideia que pode ajudar ${c.empresa} a aparecer melhor no Google e receber mais clientes direto no WhatsApp.
 
-Posso te mostrar como funciona?`,
+Posso mostrar para vocês como funciona?`,
         trad: {
           en: (c) => `I have an idea that could help ${c.empresa} show up better on Google and get more customers messaging you directly on WhatsApp.
 
 Can I show you how it works?`,
           es: (c) => `Tengo una idea que puede ayudar a ${c.empresa} a aparecer mejor en Google y recibir más clientes directamente por WhatsApp.
 
-¿Te puedo enseñar cómo funciona?`,
+¿Os puedo enseñar cómo funciona?`,
           "pt-PT": (c) => `Tenho uma ideia que pode ajudar ${c.empresa} a aparecer melhor no Google e a receber mais clientes diretamente no WhatsApp.
 
-Posso mostrar-lhe como funciona?`,
+Posso mostrar-vos como funciona?`,
         }
       },
       {
@@ -274,8 +274,8 @@ Posso mostrar-lhe como funciona?`,
 
 ${c.linkDemo}
 
-Abre no celular e dá uma olhada com calma. Depois me diz o que achou?`
-            : `Perfeito! Vou montar um modelo de como ficaria o site de ${c.empresa}, com a cara de vocês, e te mando ainda hoje. Pode ser?`,
+Abram no celular e deem uma olhada com calma. Depois me digam o que acharam?`
+            : `Perfeito! Vou montar um modelo de como ficaria o site de ${c.empresa}, com a cara de vocês, e mando ainda hoje. Pode ser?`,
         trad: {
           en: (c) =>
             c.linkDemo
@@ -291,8 +291,8 @@ Open it on your phone and take your time. Let me know what you think?`
 
 ${c.linkDemo}
 
-Ábrelo en el móvil y míralo con calma. ¿Luego me dices qué te parece?`
-              : `¡Perfecto! Voy a preparar un modelo de cómo quedaría la web de ${c.empresa}, con vuestro estilo, y te lo mando hoy mismo. ¿Te parece?`,
+Abridlo en el móvil y miradlo con calma. ¿Luego me decís qué os parece?`
+              : `¡Perfecto! Voy a preparar un modelo de cómo quedaría la web de ${c.empresa}, con vuestro estilo, y os lo mando hoy mismo. ¿Os parece?`,
           "pt-PT": (c) =>
             c.linkDemo
               ? `Perfeito! Preparei um modelo de como ficaria o site de ${c.empresa}:
@@ -385,9 +385,9 @@ Fica pronto em até 7 dias. Posso avançar?`,
         titulo: "Fechar",
         quando: "",
         categoria: "fechamento",
-        texto: (c) => `Fechado${c.vc}! Então já podemos começar o projeto de ${c.empresa}.
+        texto: (c) => `Fechado! Então já podemos começar o projeto de ${c.empresa}.
 
-Para deixar o site com a cara de vocês, me manda:
+Para deixar o site com a cara de vocês, me mandem:
 1. Logo e fotos
 2. As informações que vão no site (${c.seg.oQueMostrar})
 3. O comprovante da entrada
@@ -429,7 +429,7 @@ Com isso registo o ${c.site_} e coloco o vosso site online.`,
 
 Pesquisei ${c.empresa} no Google e ${sobreSite(c)}. Eu faço sites para ${c.seg.plural}${daCidade(c)}.
 
-Posso te mostrar uma ideia rápida de como ficaria o de vocês?`,
+Posso mostrar para vocês uma ideia rápida de como ficaria?`,
         trad: {
           en: (c) => `${c.oi} ${c.euSou}.
 
