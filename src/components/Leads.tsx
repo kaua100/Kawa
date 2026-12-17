@@ -9,6 +9,7 @@ import { excluirVariosLeads, salvarLead, useEstado } from "@/lib/store";
 import type { Lead, StatusLead } from "@/lib/types";
 import { Avatar, BotaoMaps, BotaoZap, SeloTemperatura } from "./AcoesRapidas";
 import FormLead, { leadVazio } from "./FormLead";
+import { ICONE_NICHO } from "@/lib/icones-nicho";
 
 type Visao = "lista" | "funil";
 
@@ -164,7 +165,7 @@ function Lista({ leads, onAbrir }: { leads: Lead[]; onAbrir: (id: string) => voi
         >
           {l.criadoEm && <span className="cl-quando">Prospectado: {quandoProspectou(l.criadoEm)}</span>}
           <div className="cl-topo">
-            <Avatar nome={l.empresa} />
+            <Avatar nome={l.empresa} icone={ICONE_NICHO[l.segmento]} />
             <div className="cl-nome">
               <b>{l.pais && l.pais !== "BR" ? `${PAISES[l.pais].bandeira} ` : ""}{l.empresa}</b>
               <small>{segmentoPorId(l.segmento).nome}{l.cidade ? `, ${l.cidade.split("/")[0]}` : ""}</small>

@@ -93,10 +93,11 @@ export function SeloTemperatura({ lead, dados, mostrarPontos = true, soBarras }:
 const CORES = ["#2f7bff", "#19a34a", "#e07b39", "#7c5cc4", "#e2483d", "#0ea5a4", "#c89400", "#db2777"];
 
 /** Círculo com as iniciais da empresa, cor fixa por nome. */
-export function Avatar({ nome }: { nome: string }) {
+export function Avatar({ nome, icone }: { nome: string; icone?: string }) {
   const limpo = nome.replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/).filter((p) => p.length > 2 || /\d/.test(p));
   const ini = ((limpo[0]?.[0] ?? nome[0] ?? "?") + (limpo[1]?.[0] ?? "")).toUpperCase();
   let h = 0;
   for (const ch of nome) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  if (icone) return <span className="avatar avatar-icone" style={{ background: `${CORES[h % CORES.length]}22`, borderColor: `${CORES[h % CORES.length]}55` }} aria-hidden>{icone}</span>;
   return <span className="avatar" style={{ background: CORES[h % CORES.length] }} aria-hidden>{ini}</span>;
 }

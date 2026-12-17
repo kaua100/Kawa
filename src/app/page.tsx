@@ -7,6 +7,7 @@ import FichaLead from "@/components/FichaLead";
 import Hoje from "@/components/Hoje";
 import { PassosIphone, useInstalar } from "@/components/Instalar";
 import Configuracoes from "@/components/Configuracoes";
+import { EscolherTema, TrocarTema } from "@/components/Temas";
 import Conversas from "@/components/Conversas";
 import CriarSites from "@/components/CriarSites";
 import { IcBusca, IcConfig, IcConversa, IcGrafico, IcHoje, IcLeads, IcMsg, IcSair, IcSites, IcVoltar } from "@/components/Icones";
@@ -189,6 +190,7 @@ function App({ email }: { email: string }) {
           ))}
         </nav>
         <div className="side-rodape">
+          <EscolherTema />
           {menuConta && (
             <div className="conta-menu" role="dialog" aria-label="Sua conta">
               <label htmlFor="vendedor">Seu nome</label>
@@ -222,6 +224,7 @@ function App({ email }: { email: string }) {
         )}
         <span className="barra-titulo">{rota.tela !== "hoje" ? TITULO[rota.tela] : ""}</span>
         <span className="barra-acoes">
+          <TrocarTema />
           <button className="sair-mobile" onClick={() => ir({ tela: "config" })} aria-label="Configurações e WhatsApp"><IcConfig /><span className={`zap-ponto ${zap.conectado ? "ok" : ""}`} /></button>
           <button className="sair-mobile" onClick={() => supabase.auth.signOut()} aria-label="Sair da conta"><IcSair /></button>
         </span>
