@@ -137,6 +137,24 @@ export async function salvarVariosLeads(entrada: Lead[]) {
   erroAoSalvar(error);
 }
 
+/** Tira estes leads da tela Início (continuam salvos em Leads). */
+export async function limparInicio(ids: string[]) {
+  if (!ids.length) return;
+  const alvo = new Set(ids);
+  const mudados: Lead[] = [];
+  mudar({
+    leads: estado.leads.map((l) => {
+      if (!alvo.has(l.id)) return l;
+      const n = { ...l, foraDoInicio: true };
+      mudados.push(n);
+      return n;
+    }),
+  });
+  const agora = new Date().toISOString();
+  const { error } = await supabase.from("leads").upsert(mudados.map((l) => ({ id: l.id, dados: l, atualizado_em: agora })));
+  erroAoSalvar(error);
+}
+
 export function excluirLead(id: string) {
   mudar({ leads: estado.leads.filter((l) => l.id !== id) });
   supabase.from("leads").delete().eq("id", id).then(({ error }) => erroAoSalvar(error));
@@ -158,6 +176,7 @@ export function adicionarContato(leadId: string, contato: Omit<Contato, "id">, e
   alterarLead(leadId, (l) => ({
     ...l,
     ...extra,
+    foraDoInicio: undefined,
     status: l.status === "novo" ? "contatado" : l.status,
     contatos: [...l.contatos, { ...contato, id: novoId() }],
   }));

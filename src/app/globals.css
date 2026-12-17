@@ -1349,3 +1349,6 @@ body {
 .hoje-semana .destaque:not(.fraco) { grid-column: 1 / span 2; }
 .termo-pill { font-size: 14.5px; padding: 6px 14px; flex: none; }
 @media (max-width: 820px) { .termo-pill { font-size: 14px; padding: 5px 12px; } }
+
+.limpar-inicio { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 14px; color: var(--suave); font-weight: 700; }
+.limpar-inicio .btn { border: 1.5px solid #c5d4ef; background: #fff; color: #1d4ed8; font-weight: 800; padding: 10px 16px; }

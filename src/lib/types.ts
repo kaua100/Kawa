@@ -112,6 +112,7 @@ export interface Lead {
   mapa?: string; // link do Google Maps
   nota?: number | null; // nota no Google
   avaliacoes?: number | null; // número de avaliações no Google
+  foraDoInicio?: boolean; // tirado da tela Início pelo botão Limpar (volta quando houver novo contato)
   proximoContato?: string; // data (AAAA-MM-DD) para chamar de novo
   roteiro?: "conversa" | "direto"; // caminho escolhido para conduzir a conversa
   reuniaoData?: string; // data e hora da reunião (AAAA-MM-DDTHH:MM)

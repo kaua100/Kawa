@@ -243,6 +243,7 @@ export function filaDeHoje(leads: Lead[]): ItemFila[] {
   const hoje = hojeISO();
   const itens: ItemFila[] = [];
   for (const lead of leads) {
+    if (lead.foraDoInicio) continue;
     const prox = proximoEfetivo(lead);
     if (!prox || prox > hoje) continue;
     const atraso = diasEntre(prox, hoje);

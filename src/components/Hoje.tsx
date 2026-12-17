@@ -4,7 +4,8 @@ import { PAISES } from "@/lib/paises";
 import { useMemo, useState } from "react";
 import { FASES, faseDoLead, oQueFazer, adiar, calcularMetricas, filaDeHoje, reais, sugerirPreco, sugestao, type ItemFila, valorTexto } from "@/lib/acoes";
 import { STATUS, segmentoPorId } from "@/lib/catalogo";
-import { useEstado } from "@/lib/store";
+import { limparInicio, useEstado } from "@/lib/store";
+import { avisar } from "@/lib/api";
 import { Avatar, BotaoMaps, BotaoZap, SeloTemperatura, corDoLead } from "./AcoesRapidas";
 import { ICONE_NICHO } from "@/lib/icones-nicho";
 import { IcAmanha } from "./Icones";
@@ -42,6 +43,22 @@ export default function Hoje({ onAbrir, onBuscar, onFunil, onResultados }: { onA
         </button>
       </section>
 
+
+      {fila.length > 0 && (
+        <div className="limpar-inicio">
+          <span>{fila.length} {fila.length === 1 ? "lead" : "leads"} no Início</span>
+          <button
+            className="btn"
+            onClick={() => {
+              if (!confirm(`Limpar o Início? Os ${fila.length} leads saem desta tela, mas continuam salvos em Leads.`)) return;
+              limparInicio(fila.map((i) => i.lead.id));
+              avisar("Início limpo. Os leads continuam em Leads.");
+            }}
+          >
+            Limpar Início
+          </button>
+        </div>
+      )}
 
       {fila.length === 0 ? (
         <div className="card vazio">
