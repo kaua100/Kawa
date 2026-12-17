@@ -606,6 +606,35 @@ Dá uma lida com calma e me fala o que achou. Se preferir, te explico por áudio
         texto: (c) => `Que bom${c.vc}. Ele tem trazido contato novo para vocês? Se quiser, dou uma olhada e te mando três sugestões de melhoria, sem compromisso.`,
       },
       {
+        id: "obj-sem-retorno-1",
+        titulo: "\"Já tive site e não deu retorno\" (1/3)",
+        quando: "Primeira parte.",
+        categoria: "objecoes",
+        texto: () => `Entendo, isso acontece bastante.
+
+O site sozinho não traz cliente. Ele precisa estar bem posicionado pra aparecer quando alguém procura o serviço de vocês no Google.`,
+      },
+      {
+        id: "obj-sem-retorno-2",
+        titulo: "\"Já tive site e não deu retorno\" (2/3)",
+        quando: "Logo depois da primeira.",
+        categoria: "objecoes",
+        texto: (c) => `Na maioria das vezes falta o que fica por trás:
+• SEO local, pra aparecer em quem busca ${c.termo}${c.cidade ? ` em ${c.cidade}` : " na região"}
+• Perfil do Google ligado ao site
+• Domínio próprio
+• Google Search Console e Analytics, pra acompanhar quem entra e de onde vem`,
+      },
+      {
+        id: "obj-sem-retorno-3",
+        titulo: "\"Já tive site e não deu retorno\" (3/3)",
+        quando: "Fechando a explicação.",
+        categoria: "objecoes",
+        texto: () => `E junto disso, um pouco de divulgação no Instagram e no Google. Site bem feito, bem posicionado e com divulgação é o que traz retorno.
+
+Posso mostrar como a gente faria no caso de vocês?`,
+      },
+      {
         id: "obj-interesse",
         titulo: "\"Não tenho interesse\"",
         quando: "",
