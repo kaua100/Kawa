@@ -182,34 +182,34 @@ export const ETAPAS: Etapa[] = [
       {
         id: "rot-abordagem",
         titulo: "Oi",
-        quando: "Só a saudação. Espere responder.",
+        quando: "Só a saudação. Mande a próxima logo em seguida.",
         categoria: "whatsapp",
-        texto: (c) => `${c.saudacao}, tudo bem?`,
+        texto: (c) => `${c.saudacao}!`,
         trad: {
-          en: (c) => `${c.saudacao}, how are you?`,
-          es: (c) => `${c.saudacao}, ¿qué tal?`,
-          "pt-PT": (c) => `${c.saudacao}, tudo bem?`,
+          en: (c) => `${c.saudacao}!`,
+          es: (c) => `¡${c.saudacao}!`,
+          "pt-PT": (c) => `${c.saudacao}!`,
         },
       },
       {
         id: "rot-duvida",
         titulo: "Posso tirar uma dúvida?",
-        quando: "Depois que responder o oi.",
+        quando: "Logo em seguida da saudação.",
         categoria: "whatsapp",
-        texto: (c) => `Me chamo ${c.vendedorNome}.
+        texto: (c) => `Tudo bem? Me chamo ${c.vendedorNome}.
 
 Encontrei ${c.ref} ${c.insta ? "pelo Instagram" : "no Google"} e estava acompanhando o trabalho.
 Posso tirar uma dúvida?`,
         trad: {
-          en: (c) => `My name is ${c.vendedorNome}.
+          en: (c) => `How are you? My name is ${c.vendedorNome}.
 
 I came across ${c.empresa} on ${c.insta ? "Instagram" : "Google"} and have been following your work.
 Can I ask you a quick question?`,
-          es: (c) => `Me llamo ${c.vendedorNome}.
+          es: (c) => `¿Qué tal? Me llamo ${c.vendedorNome}.
 
 Encontré ${c.empresa} ${c.insta ? "en Instagram" : "en Google"} y he estado siguiendo vuestro trabajo.
 ¿Os puedo hacer una pregunta?`,
-          "pt-PT": (c) => `Chamo-me ${c.vendedorNome}.
+          "pt-PT": (c) => `Tudo bem? Chamo-me ${c.vendedorNome}.
 
 Encontrei ${c.empresa} ${c.insta ? "no Instagram" : "no Google"} e tenho acompanhado o vosso trabalho.
 Posso tirar uma dúvida?`,

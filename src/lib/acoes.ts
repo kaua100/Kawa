@@ -121,7 +121,7 @@ export function sugestao(lead: Lead): { etapa: Etapa; msg: MensagemPronta } {
 
 /** Quantos dias esperar até o próximo contato depois de cada mensagem. */
 const ESPERA: Record<string, number | null> = {
-  "rot-abordagem": 1,
+  "rot-abordagem": 0,
   "rot-duvida": 1,
   "rot-apresentacao": 1,
   "rot-permissao": 1,
