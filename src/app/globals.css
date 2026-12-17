@@ -88,7 +88,7 @@ h1, h2, h3 { font-family: var(--f-titulo); letter-spacing: -0.01em; line-height:
 .marca-sinal {
   width: 36px; height: 36px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center;
   background: #fff; color: #16181d; font-family: var(--f-titulo); font-weight: 800; font-size: 18px; letter-spacing: -0.04em;
-  box-shadow: 0 0 0 2px var(--tinta), 0 0 0 4px var(--marca-texto);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.15);
 }
 .marca.mini { padding: 0; }
 .marca.mini .marca-sinal { width: 28px; height: 28px; font-size: 14px; }
@@ -1067,7 +1067,7 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--tinta-3)
 .temas { display: flex; align-items: center; gap: 10px; padding: 4px 8px 12px; font-size: 12.5px; color: #9aa0ad; }
 .temas span:first-child { margin-right: auto; }
 .temas button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); cursor: pointer; padding: 0; }
-.temas button.ativo { box-shadow: 0 0 0 2px var(--tinta), 0 0 0 4px var(--marca-texto); }
+.temas button.ativo { box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
 .tema-mobile span { display: block; width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); }
 
 :root[data-tema="branco"] {
@@ -1216,3 +1216,86 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--tinta-3)
 .perfil-cab small { color: var(--suave); display: block; overflow-wrap: anywhere; }
 .perfil-folha input { border: 1px solid var(--linha-forte); background: var(--sup); color: var(--texto); border-radius: 12px; padding: 12px 14px; font-size: 16px; }
 .perfil-folha .btn { justify-content: center; min-height: 50px; font-size: 16px; }
+
+/* =========================================================
+   Visual novo: letras maiores, valores em verde, cards coloridos
+   ========================================================= */
+body { font-size: 17px; }
+.btn { font-size: 16px; }
+.nav-btn { font-size: 17px; padding: 14px 14px; }
+.chip, .alternar button { font-size: 15.5px; }
+.dica, .tag { font-size: 14.5px; }
+
+/* Valores em verde em todo lugar */
+.cl-valor, .cf-topo span, .linha-valor strong, .preco strong, .faturado-lado strong, .faturado-valor { color: var(--verde-dinheiro) !important; }
+.neg-perdido .preco strong { color: var(--st-perdido) !important; }
+
+/* Lead quente / morno / frio */
+.t-quente { --t: #e5484d; }
+.t-morno { --t: #d99a00; }
+.t-frio { --t: #2f7bff; }
+.termo-pill { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 800; font-size: 14px; padding: 5px 12px; border-radius: 99px; color: #fff; background: var(--t); box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--t) 70%, transparent); }
+.ficha-topo .termo-pill { grid-column: 3; grid-row: 1; align-self: start; }
+
+/* Cards de lead com cor de fundo própria */
+.grade-cartoes .cartao-lead {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--cl, var(--marca-texto)) 16%, var(--sup)) 0%, color-mix(in srgb, var(--cl, var(--marca-texto)) 5%, var(--sup)) 70%);
+  border: 1.5px solid color-mix(in srgb, var(--cl, var(--marca-texto)) 30%, var(--linha));
+}
+.grade-cartoes .cartao-lead::before { background: var(--cl, var(--faixa)); width: 6px; }
+.grade-cartoes .cartao-lead .avatar-icone { background: color-mix(in srgb, var(--cl, #888) 18%, var(--sup)) !important; border-color: color-mix(in srgb, var(--cl, #888) 40%, transparent) !important; }
+.grade-cartoes .cartao-lead { min-height: 250px; }
+.grade-cartoes .avatar { width: 66px; height: 66px; }
+.avatar-icone { font-size: 34px !important; }
+.grade-cartoes .cl-nome b { font-size: 23px; }
+.grade-cartoes .cl-nome small { font-size: 16px; }
+.grade-cartoes .cl-valor { font-size: 27px; }
+.cl-fase { font-size: 17px; }
+.cl-fazer { font-size: 15px; }
+
+/* Topo escuro do Início */
+.hoje-frase { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; }
+.hoje-data { font-size: 17px; }
+.hoje-semana { grid-template-columns: repeat(3, minmax(110px, 1fr)); gap: 8px; padding: 8px; background: rgba(255,255,255,.04); }
+.hoje-semana span { border-radius: 12px; padding: 12px 14px; font-size: 14.5px; color: rgba(255,255,255,.72); background: color-mix(in srgb, var(--hc) 20%, transparent); border: 1px solid color-mix(in srgb, var(--hc) 40%, transparent); }
+.hoje-semana b { font-size: 34px; color: var(--hc); }
+.hs-azul { --hc: #5b9dff; }
+.hs-laranja { --hc: #ffa257; }
+.hs-verde { --hc: #3ddc7c; }
+.hoje-semana .destaque { --hc: #3ddc7c; grid-column: 1 / -1; background: linear-gradient(120deg, #16a34a, #0f7a37); border: 0; color: rgba(255,255,255,.9); }
+.hoje-semana .destaque b { color: #fff; font-size: 36px; }
+
+/* Menu de baixo do celular: grande e colorido */
+@media (max-width: 820px) {
+  body { font-size: 16.5px; }
+  .nav-mobile { padding: 8px 4px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px -12px rgba(0,0,0,.25); }
+  .nav-mobile button { font-size: 13.5px !important; gap: 4px; font-weight: 600; }
+  .nm-icone { width: 60px !important; height: 38px !important; }
+  .nm-icone svg { width: 25px; height: 25px; }
+  .nav-mobile button.ativo { color: var(--nc); font-weight: 800; }
+  .nav-mobile button.ativo .nm-icone { background: var(--nc) !important; color: #fff !important; }
+  .nm-hoje { --nc: #2f7bff; }
+  .nm-leads { --nc: #7c5cc4; }
+  .nm-buscar { --nc: #e07b39; }
+  .nm-sites { --nc: #0ea5a4; }
+  .nm-resultados { --nc: #16a34a; }
+  .main { padding-bottom: 110px; }
+  .barra-titulo { font-size: 18px; }
+
+  .grade-cartoes .cartao-lead { min-height: 0; padding: 16px; }
+  .grade-cartoes .avatar { width: 54px; height: 54px; }
+  .avatar-icone { font-size: 28px !important; }
+  .grade-cartoes .cl-nome b { font-size: 18px; }
+  .grade-cartoes .cl-nome small { font-size: 14px; }
+  .grade-cartoes .cl-valor { font-size: 20px; }
+  .termo-pill { font-size: 13px; padding: 4px 10px; }
+  .cl-fase { font-size: 15.5px; }
+
+  .hoje-semana { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hoje-semana span { padding: 10px; font-size: 13px; }
+  .hoje-semana b { font-size: 28px; }
+  .hoje-semana .destaque b { font-size: 30px; }
+}
+
+.marca-img { width: 40px !important; height: 40px !important; padding: 0 !important; background: none !important; object-fit: cover; border-radius: 10px; display: block; }
+.marca.mini .marca-img { width: 32px !important; height: 32px !important; border-radius: 8px; }

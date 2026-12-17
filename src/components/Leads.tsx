@@ -7,7 +7,7 @@ import { dataCurta, FASES, faseDoLead, hojeISO, oQueFazer, proximoEfetivo, quali
 import { SEGMENTOS, STATUS, segmentoPorId } from "@/lib/catalogo";
 import { excluirVariosLeads, salvarLead, useEstado } from "@/lib/store";
 import type { Lead, StatusLead } from "@/lib/types";
-import { Avatar, BotaoMaps, BotaoZap, SeloTemperatura } from "./AcoesRapidas";
+import { Avatar, BotaoMaps, BotaoZap, SeloTemperatura, corDoLead } from "./AcoesRapidas";
 import FormLead, { leadVazio } from "./FormLead";
 import { ICONE_NICHO } from "@/lib/icones-nicho";
 
@@ -158,6 +158,7 @@ function Lista({ leads, onAbrir }: { leads: Lead[]; onAbrir: (id: string) => voi
         <li
           key={l.id}
           className={`cartao-lead f-${faseDoLead(l)}`}
+          style={{ "--cl": corDoLead(l.empresa) } as React.CSSProperties}
           role="button"
           tabIndex={0}
           onClick={() => onAbrir(l.id)}

@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 import { FASES, faseDoLead, oQueFazer, adiar, calcularMetricas, filaDeHoje, reais, sugerirPreco, sugestao, type ItemFila, valorTexto } from "@/lib/acoes";
 import { STATUS, segmentoPorId } from "@/lib/catalogo";
 import { useEstado } from "@/lib/store";
-import { Avatar, BotaoMaps, BotaoZap, SeloTemperatura } from "./AcoesRapidas";
+import { Avatar, BotaoMaps, BotaoZap, SeloTemperatura, corDoLead } from "./AcoesRapidas";
+import { ICONE_NICHO } from "@/lib/icones-nicho";
 import { IcAmanha } from "./Icones";
 import { BarraFases } from "./Leads";
 import { FaixaInstalar } from "./Instalar";
@@ -15,6 +16,7 @@ const POR_PAGINA = 15;
 export default function Hoje({ onAbrir, onBuscar, onFunil, onResultados }: { onAbrir: (id: string) => void; onBuscar: () => void; onFunil: () => void; onResultados: () => void }) {
   const { leads, vendedor } = useEstado();
   const semana = useMemo(() => calcularMetricas(leads, "semana"), [leads]);
+  const hoje = useMemo(() => calcularMetricas(leads, "hoje"), [leads]);
   const fila = useMemo(() => filaDeHoje(leads), [leads]);
   const [limite, setLimite] = useState(POR_PAGINA);
   const data = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
@@ -29,16 +31,13 @@ export default function Hoje({ onAbrir, onBuscar, onFunil, onResultados }: { onA
       <section className="hoje-cab">
         <div className="hoje-esq">
           <p className="hoje-data">{data.charAt(0).toUpperCase() + data.slice(1)}{nome ? `, ${nome}` : ""}</p>
-          <h1 className="hoje-titulo">
-            <span className="hoje-num">{fila.length}</span>
-            <span className="hoje-frase">{fila.length === 1 ? "para chamar hoje" : "para chamar hoje"}</span>
-          </h1>
+          <h1 className="hoje-titulo"><span className="hoje-frase">Seu dia de hoje</span></h1>
         </div>
-        <button className="hoje-semana" onClick={onResultados} aria-label="Ver resultados da semana">
-          <span><b>{semana.chamados}</b>chamados</span>
-          <span><b>{semana.reunioes}</b>{semana.reunioes === 1 ? "reunião" : "reuniões"}</span>
-          <span><b>{semana.fechados}</b>{semana.fechados === 1 ? "fechado" : "fechados"}</span>
-          <span className="destaque"><b>{reais(semana.faturado)}</b>na semana</span>
+        <button className="hoje-semana" onClick={onResultados} aria-label="Ver métricas">
+          <span className="hs-azul"><b>{hoje.chamados}</b>{hoje.chamados === 1 ? "chamado" : "chamados"} hoje</span>
+          <span className="hs-laranja"><b>{hoje.reunioes}</b>{hoje.reunioes === 1 ? "reunião" : "reuniões"} hoje</span>
+          <span className="hs-verde"><b>{hoje.fechados}</b>{hoje.fechados === 1 ? "fechado" : "fechados"} hoje</span>
+          <span className="destaque"><b>{reais(semana.faturado)}</b>faturado na semana</span>
         </button>
       </section>
 
@@ -75,13 +74,14 @@ function Linha({ item, onAbrir }: { item: ItemFila; onAbrir: (id: string) => voi
   return (
     <li
       className={`cartao-lead f-${faseDoLead(lead)}`}
+      style={{ "--cl": corDoLead(lead.empresa) } as React.CSSProperties}
       role="button"
       tabIndex={0}
       onClick={() => onAbrir(lead.id)}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onAbrir(lead.id))}
     >
       <div className="cl-topo">
-        <Avatar nome={lead.empresa} />
+        <Avatar nome={lead.empresa} icone={ICONE_NICHO[lead.segmento]} />
         <div className="cl-nome">
           <b>{lead.pais && lead.pais !== "BR" ? `${PAISES[lead.pais].bandeira} ` : ""}{lead.empresa}</b>
           <small>{segmentoPorId(lead.segmento).nome}{lead.cidade ? `, ${lead.cidade.split("/")[0]}` : ""}</small>

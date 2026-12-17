@@ -76,21 +76,26 @@ export function BotaoMaps({ lead, compacto }: { lead: Lead; compacto?: boolean }
   );
 }
 
-export function SeloTemperatura({ lead, dados, mostrarPontos = true, soBarras }: { lead?: Lead; dados?: DadosQualificacao; mostrarPontos?: boolean; soBarras?: boolean }) {
+export function SeloTemperatura({ lead, dados, mostrarPontos = false }: { lead?: Lead; dados?: DadosQualificacao; mostrarPontos?: boolean; soBarras?: boolean }) {
   const q = qualificar((dados ?? lead)!);
-  const nome = q.temperatura === "quente" ? "Quente" : q.temperatura === "morno" ? "Morno" : "Frio";
-  const barras = q.temperatura === "quente" ? 3 : q.temperatura === "morno" ? 2 : 1;
+  const nome = q.temperatura === "quente" ? "Lead quente" : q.temperatura === "morno" ? "Lead morno" : "Lead frio";
+  const ic = q.temperatura === "quente" ? "🔥" : q.temperatura === "morno" ? "☀️" : "❄️";
   return (
-    <span className={`termo t-${q.temperatura}`} title={q.motivos.length ? q.motivos.join("\n") : "Poucos sinais de interesse"}>
-      <span className="termo-barras" aria-hidden>
-        {[1, 2, 3].map((i) => <i key={i} className={i <= barras ? "on" : ""} />)}
-      </span>
-      {soBarras ? <span className="sr">{nome}</span> : <>{nome}{mostrarPontos ? ` ${q.pontos}` : ""}</>}
+    <span className={`termo-pill t-${q.temperatura}`} title={q.motivos.length ? q.motivos.join("\n") : "Poucos sinais de interesse"}>
+      <span aria-hidden>{ic}</span>{nome}{mostrarPontos ? ` · ${q.pontos}` : ""}
     </span>
   );
 }
 
 const CORES = ["#2f7bff", "#19a34a", "#e07b39", "#7c5cc4", "#e2483d", "#0ea5a4", "#c89400", "#db2777"];
+
+/** Cor fixa de cada lead (pelo nome), usada no fundo do card. */
+const FUNDOS = ["#2f7bff", "#7c5cc4", "#0ea5a4", "#e07b39", "#db2777", "#19a34a", "#c89400", "#4f46e5"];
+export function corDoLead(nome: string) {
+  let h = 0;
+  for (const ch of nome) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return FUNDOS[h % FUNDOS.length];
+}
 
 /** Círculo com as iniciais da empresa, cor fixa por nome. */
 export function Avatar({ nome, icone }: { nome: string; icone?: string }) {

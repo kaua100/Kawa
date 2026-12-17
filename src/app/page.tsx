@@ -15,7 +15,6 @@ import Leads from "@/components/Leads";
 import Login, { NovaSenha } from "@/components/Login";
 import Resultados from "@/components/Resultados";
 import { useIntegracoes } from "@/lib/api";
-import { filaDeHoje } from "@/lib/acoes";
 import { carregarDados, definirVendedor, exportarDados, importarDados, limparDados, useEstado } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 import { montarConversas, useConversas, useRegistrarRespostas } from "@/lib/conversas";
@@ -70,7 +69,7 @@ export default function Home() {
 }
 
 const NAV: { tela: Tela; nome: string; curto: string; Icone: () => React.ReactElement }[] = [
-  { tela: "hoje", nome: "Hoje", curto: "Hoje", Icone: IcHoje },
+  { tela: "hoje", nome: "Início", curto: "Início", Icone: IcHoje },
   { tela: "leads", nome: "Leads", curto: "Leads", Icone: IcLeads },
   { tela: "buscar", nome: "Buscar empresas", curto: "Buscar", Icone: IcBusca },
   { tela: "sites", nome: "Criar Sites", curto: "Sites", Icone: IcSites },
@@ -78,7 +77,7 @@ const NAV: { tela: Tela; nome: string; curto: string; Icone: () => React.ReactEl
 ];
 
 const TITULO: Record<Tela, string> = {
-  hoje: "Hoje",
+  hoje: "Início",
   leads: "Leads",
   funil: "Funil",
   buscar: "Buscar empresas",
@@ -206,14 +205,13 @@ function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (
     input.click();
   };
 
-  const naFila = filaDeHoje(leads).length;
   const telaNav = rota.tela === "funil" ? "leads" : rota.tela;
 
   return (
     <div className="app">
       <aside className="side">
         <div className="marca">
-          <div className="marca-sinal" aria-hidden>M</div>
+          <img className="marca-sinal marca-img" src="/logo-m.png" alt="" aria-hidden />
           <div>
             <b>Mindstrat</b>
             <small>Prospector</small>
@@ -225,7 +223,6 @@ function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (
               <Icone />
               <span className="nav-nome">{nome}</span>
               <span className="nav-curto">{curto}</span>
-              {tela === "hoje" && naFila > 0 && <span className="nav-qtd">{naFila}</span>}
               {tela === "leads" && <span className="nav-qtd fraco">{leads.length}</span>}
               {tela === "conversas" && naoLidas > 0 && <span className="nav-qtd">{naoLidas}</span>}
             </button>
@@ -263,7 +260,7 @@ function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (
         {rota.tela !== "hoje" ? (
           <button className="voltar" onClick={voltar}><IcVoltar /> Voltar</button>
         ) : (
-          <div className="marca mini"><div className="marca-sinal" aria-hidden>M</div><b>Mindstrat</b></div>
+          <div className="marca mini"><img className="marca-sinal marca-img" src="/logo-m.png" alt="" aria-hidden /><b>Mindstrat</b></div>
         )}
         <span className="barra-titulo">{rota.tela !== "hoje" ? TITULO[rota.tela] : ""}</span>
         <span className="barra-acoes">
@@ -307,10 +304,9 @@ function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (
 
       <nav className="nav-mobile" aria-label="Principal">
         {NAV.map(({ tela, curto, Icone }) => (
-          <button key={tela} className={telaNav === tela ? "ativo" : ""} onClick={() => ir({ tela, lead: null })} aria-current={telaNav === tela ? "page" : undefined}>
+          <button key={tela} className={`nm-${tela} ${telaNav === tela ? "ativo" : ""}`} onClick={() => ir({ tela, lead: null })} aria-current={telaNav === tela ? "page" : undefined}>
             <span className="nm-icone">
               <Icone />
-              {tela === "hoje" && naFila > 0 && <i>{naFila > 99 ? "99+" : naFila}</i>}
               {tela === "conversas" && naoLidas > 0 && <i>{naoLidas}</i>}
             </span>
             <span>{curto}</span>
