@@ -35,7 +35,24 @@ export interface CtxZap {
   lingua: Lingua;
   pais: Pais;
   site_: string; // "www.clinicasorriso.com.br" / "www.clinicasorriso.com"
+  insta: boolean; // lead tem Instagram
+  ref: string; // "o consultório", "a barbearia"... (como chamar o negócio)
 }
+
+/** Como chamar o negócio na conversa, por nicho. */
+const REF: Record<string, string> = {
+  odontologia: "o consultório", "clinica-medica": "a clínica", petshop: "o pet shop", oficina: "a oficina",
+  "estetica-automotiva": "a estética", advocacia: "o escritório", restaurante: "o restaurante",
+  salao: "o salão", academia: "a academia", transportadora: "a transportadora", imobiliaria: "a imobiliária",
+  "loja-local": "a loja", barbearia: "a barbearia", "clinica-estetica": "a clínica", psicologia: "o consultório",
+  nutricionista: "o consultório", fisioterapia: "a clínica", contabilidade: "o escritório", construcao: "a construtora",
+  buffet: "o buffet", "energia-solar": "a empresa", pousada: "a pousada", otica: "a ótica",
+  "material-construcao": "a loja", vidracaria: "a vidraçaria", autopecas: "a loja", "loja-carros": "a loja",
+  insulfilm: "a loja", "moveis-planejados": "a empresa", marmoraria: "a marmoraria",
+  "assistencia-celular": "a assistência", pilates: "o estúdio", tatuagem: "o estúdio", autoescola: "a autoescola",
+  dedetizadora: "a empresa", veterinaria: "a clínica", chaveiro: "o chaveiro", "ar-condicionado": "a empresa",
+  lavanderia: "a lavanderia", "oficina-motos": "a oficina", munck: "a empresa",
+};
 
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
@@ -77,7 +94,7 @@ export function contextoZap(lead: Lead, vendedor: string, preco?: number): CtxZa
     linkDemo: (lead.linkDemo || "").trim(),
     quandoReuniao: lead.reuniaoData ? ` ${quando(lead.reuniaoData)}` : " no horário que combinamos",
     saudacao: saudacaoAgora(pais),
-    vendedorNome: vend.split(" ")[0],
+    vendedorNome: vend.split(" ")[0] || "Kaua",
     termo: tr ? tr.termo : lingua === "pt-PT" ? ajustarPT(termoBR) : termoBR,
     preco: pais.id === "BR" ? brl(valor) : dinheiro(valor, pais),
     parcelas: (() => {
@@ -89,6 +106,8 @@ export function contextoZap(lead: Lead, vendedor: string, preco?: number): CtxZa
     lingua,
     pais,
     site_: `www.${dominio}${pais.tld}`,
+    insta: !!(lead.instagram || "").trim(),
+    ref: REF[lead.segmento] ?? "a empresa",
   };
 }
 
@@ -162,71 +181,67 @@ export const ETAPAS: Etapa[] = [
     mensagens: [
       {
         id: "rot-abordagem",
-        titulo: "Abordagem",
-        quando: "",
+        titulo: "Oi",
+        quando: "Só a saudação. Espere responder.",
         categoria: "whatsapp",
-        texto: (c) =>
-          c.siteStatus === "nao-encontrado"
-            ? `${c.saudacao}, tudo bem? Estava pesquisando ${c.seg.plural}${c.cidade ? ` aqui em ${c.cidade}` : ""} e encontrei ${c.empresa} no Google.
-
-Queria ver mais sobre vocês, mas não encontrei o site de vocês.`
-            : `${c.saudacao}, tudo bem? Estava pesquisando ${c.seg.plural}${c.cidade ? ` aqui em ${c.cidade}` : ""} e encontrei ${c.empresa}.
-
-Entrei no site de vocês, mas não consegui ver tudo o que eu queria.
-
-O site ainda está ativo ou vocês atendem mais pelo WhatsApp?`,
+        texto: (c) => `${c.saudacao}, tudo bem?`,
         trad: {
-          en: (c) =>
-            c.siteStatus === "nao-encontrado"
-              ? `${c.saudacao}, how are you? I was looking up ${c.seg.plural}${c.cidade ? ` in ${c.cidade}` : ""} and came across ${c.empresa} on Google.
+          en: (c) => `${c.saudacao}, how are you?`,
+          es: (c) => `${c.saudacao}, ¿qué tal?`,
+          "pt-PT": (c) => `${c.saudacao}, tudo bem?`,
+        },
+      },
+      {
+        id: "rot-duvida",
+        titulo: "Posso tirar uma dúvida?",
+        quando: "Depois que responder o oi.",
+        categoria: "whatsapp",
+        texto: (c) => `Me chamo ${c.vendedorNome}.
 
-I wanted to see more about you, but I couldn't find your website.`
-              : `${c.saudacao}, how are you? I was looking up ${c.seg.plural}${c.cidade ? ` in ${c.cidade}` : ""} and came across ${c.empresa}.
+Encontrei ${c.ref} ${c.insta ? "pelo Instagram" : "no Google"} e estava acompanhando o trabalho.
+Posso tirar uma dúvida?`,
+        trad: {
+          en: (c) => `My name is ${c.vendedorNome}.
 
-I went to your website, but I couldn't find everything I was looking for.
+I came across ${c.empresa} on ${c.insta ? "Instagram" : "Google"} and have been following your work.
+Can I ask you a quick question?`,
+          es: (c) => `Me llamo ${c.vendedorNome}.
 
-Is the site still active, or do you mostly handle things over WhatsApp?`,
-          es: (c) =>
-            c.siteStatus === "nao-encontrado"
-              ? `${c.saudacao}, ¿qué tal? Estaba buscando ${c.seg.plural}${c.cidade ? ` en ${c.cidade}` : ""} y encontré ${c.empresa} en Google.
+Encontré ${c.empresa} ${c.insta ? "en Instagram" : "en Google"} y he estado siguiendo vuestro trabajo.
+¿Os puedo hacer una pregunta?`,
+          "pt-PT": (c) => `Chamo-me ${c.vendedorNome}.
 
-Quería ver más sobre vosotros, pero no encontré vuestra página web.`
-              : `${c.saudacao}, ¿qué tal? Estaba buscando ${c.seg.plural}${c.cidade ? ` en ${c.cidade}` : ""} y encontré ${c.empresa}.
-
-Entré en vuestra web, pero no pude ver todo lo que buscaba.
-
-¿La web sigue activa o atendéis más por WhatsApp?`,
-          "pt-PT": (c) =>
-            c.siteStatus === "nao-encontrado"
-              ? `${c.saudacao}, tudo bem? Estava a pesquisar ${c.seg.plural}${c.cidade ? ` em ${c.cidade}` : ""} e encontrei ${c.empresa} no Google.
-
-Queria ver mais sobre vocês, mas não encontrei o vosso site.`
-              : `${c.saudacao}, tudo bem? Estava a pesquisar ${c.seg.plural}${c.cidade ? ` em ${c.cidade}` : ""} e encontrei ${c.empresa}.
-
-Entrei no vosso site, mas não consegui ver tudo o que procurava.
-
-O site ainda está ativo ou atendem mais pelo WhatsApp?`,
-        }
+Encontrei ${c.empresa} ${c.insta ? "no Instagram" : "no Google"} e tenho acompanhado o vosso trabalho.
+Posso tirar uma dúvida?`,
+        },
       },
       {
         id: "rot-apresentacao",
-        titulo: "Apresentação",
-        quando: "",
+        titulo: "A dúvida",
+        quando: "Depois que disser que pode.",
         categoria: "whatsapp",
-        texto: (c) => `Ah, entendi! Prazer, ${c.vendedorNome ? `meu nome é ${c.vendedorNome}` : "eu sou da Mindstrat"}, eu crio sites para ${c.seg.plural}${daCidade(c)}.
+        texto: (c) => `Obrigado pelo retorno! Estive olhando ${c.insta ? "o perfil no Instagram" : "o perfil de vocês no Google"}, muito bom o trabalho.
 
-Justamente por isso te chamei: hoje muita gente procura ${c.termo} no Google antes de escolher onde ir, e quem aparece primeiro acaba ficando com esses clientes.`,
+A dúvida é porque notei que ${c.siteStatus === "nao-encontrado" ? "ainda não têm uma página estruturada" : "o site ainda não está estruturado"} pra quem está buscando ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""} no Google.
+
+É proposital ou ainda não pararam para analisar essa questão?`,
         trad: {
-          en: (c) => `Got it! Nice to meet you, ${c.vendedorNome ? `I'm ${c.vendedorNome}` : "I'm with Mindstrat"}. I build websites for ${c.seg.plural}.
+          en: (c) => `Thanks for getting back to me! I was looking at your ${c.insta ? "Instagram profile" : "Google profile"}, really good work.
 
-That's why I reached out: these days most people search for a ${c.termo} on Google before choosing where to go, and whoever shows up first gets those customers.`,
-          es: (c) => `¡Ah, entiendo! Encantado, ${c.vendedorNome ? `me llamo ${c.vendedorNome}` : "soy de Mindstrat"} y creo páginas web para ${c.seg.plural}.
+The reason I ask is that I noticed ${c.siteStatus === "nao-encontrado" ? "you don't have a proper website yet" : "your website isn't really set up"} for people searching for a ${c.termo}${c.cidade ? ` in ${c.cidade}` : ""} on Google.
 
-Por eso os escribí: hoy mucha gente busca ${c.termo} en Google antes de elegir a dónde ir, y quien aparece primero se queda con esos clientes.`,
-          "pt-PT": (c) => `Ah, percebo! Muito prazer, ${c.vendedorNome ? `o meu nome é ${c.vendedorNome}` : "sou da Mindstrat"} e crio sites para ${c.seg.plural}.
+Is that on purpose, or just something you haven't had time to look into?`,
+          es: (c) => `¡Gracias por responder! Estuve mirando ${c.insta ? "vuestro perfil de Instagram" : "vuestro perfil de Google"}, muy buen trabajo.
 
-Foi precisamente por isso que vos contactei: hoje muita gente procura ${c.termo} no Google antes de escolher onde ir, e quem aparece primeiro acaba por ficar com esses clientes.`,
-        }
+La pregunta es porque noté que ${c.siteStatus === "nao-encontrado" ? "todavía no tenéis una página web preparada" : "vuestra web aún no está preparada"} para quien busca ${c.termo}${c.cidade ? ` en ${c.cidade}` : ""} en Google.
+
+¿Es a propósito o todavía no habéis tenido tiempo de verlo?`,
+          "pt-PT": (c) => `Obrigado pela resposta! Estive a ver ${c.insta ? "o vosso perfil no Instagram" : "o vosso perfil no Google"}, muito bom trabalho.
+
+A dúvida é porque reparei que ${c.siteStatus === "nao-encontrado" ? "ainda não têm uma página estruturada" : "o site ainda não está estruturado"} para quem procura ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""} no Google.
+
+É propositado ou ainda não tiveram tempo de analisar essa questão?`,
+        },
       },
       {
         id: "rot-permissao",

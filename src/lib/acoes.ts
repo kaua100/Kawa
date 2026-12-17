@@ -45,7 +45,8 @@ export const ROTEIROS: Record<RotaId, { nome: string; passos: Passo[] }> = {
     nome: "Conversando",
     passos: [
       { msg: "rot-abordagem", nome: "Oi", dica: "" },
-      { msg: "rot-apresentacao", nome: "Quem sou", dica: "" },
+      { msg: "rot-duvida", nome: "Dúvida?", dica: "" },
+      { msg: "rot-apresentacao", nome: "A dúvida", dica: "" },
       { msg: "rot-permissao", nome: "Mostrar", dica: "" },
       { msg: "rot-modelo", nome: "Modelo", dica: "" },
       { msg: "rot-explica", nome: "Explicar", dica: "" },
@@ -121,6 +122,7 @@ export function sugestao(lead: Lead): { etapa: Etapa; msg: MensagemPronta } {
 /** Quantos dias esperar até o próximo contato depois de cada mensagem. */
 const ESPERA: Record<string, number | null> = {
   "rot-abordagem": 1,
+  "rot-duvida": 1,
   "rot-apresentacao": 1,
   "rot-permissao": 1,
   "rot-modelo": 2,
@@ -508,7 +510,7 @@ export interface Fase {
 /** Colunas do quadro: o lead fica na fase da última mensagem do roteiro que você mandou. */
 export const FASES: Fase[] = [
   { id: "chamar", nome: "Para chamar", msgs: [] },
-  { id: "abordagem", nome: "Abordagem", msgs: ["rot-abordagem", "inicio-ola", "inicio-apresentando", "inicio-elogio"] },
+  { id: "abordagem", nome: "Abordagem", msgs: ["rot-abordagem", "rot-duvida", "inicio-ola", "inicio-apresentando", "inicio-elogio"] },
   { id: "apresentacao", nome: "Apresentação", msgs: ["rot-apresentacao", "primeira-direta", "gancho-site", "gancho-clientes"] },
   { id: "mostrar", nome: "Mostrar ideia", msgs: ["rot-permissao", "gancho-ideia"] },
   { id: "modelo", nome: "Modelo enviado", msgs: ["rot-modelo", "demo-envio", "resposta-explicar"] },
