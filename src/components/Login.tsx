@@ -11,6 +11,7 @@ const TRADUCAO: Record<string, string> = {
   "User already registered": "Este e-mail já tem conta. Use Entrar.",
   "Password should be at least 6 characters.": "A senha precisa ter pelo menos 6 caracteres.",
   "Signups not allowed for this instance": "A criação de contas está desativada.",
+  "Database error saving new user": "A criação de contas está desativada.",
 };
 
 export default function Login() {
@@ -97,8 +98,7 @@ export default function Login() {
           {msg && <div className="aviso" style={{ margin: 0 }}>{msg}</div>}
         </div>
         <div className="login-links">
-          {modo !== "entrar" && <button type="button" onClick={() => setModo("entrar")}>Já tenho conta</button>}
-          {modo !== "criar" && <button type="button" onClick={() => setModo("criar")}>Criar conta</button>}
+          {modo !== "entrar" && <button type="button" onClick={() => setModo("entrar")}>Voltar para entrar</button>}
           {modo === "entrar" && <button type="button" onClick={() => setModo("esqueci")}>Esqueci a senha</button>}
         </div>
       </form>
