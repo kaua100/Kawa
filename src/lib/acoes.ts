@@ -248,8 +248,10 @@ export function filaDeHoje(leads: Lead[]): ItemFila[] {
     itens.push({ lead, motivo, atraso });
   }
   const peso = { atrasado: 0, retorno: 1, novo: 2 };
+  // últimos prospectados primeiro
   return itens.sort(
     (a, b) =>
+      (b.lead.criadoEm || "").localeCompare(a.lead.criadoEm || "") ||
       peso[a.motivo] - peso[b.motivo] ||
       b.atraso - a.atraso ||
       qualificar(b.lead).pontos - qualificar(a.lead).pontos ||
