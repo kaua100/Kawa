@@ -37,7 +37,8 @@ export default function Hoje({ onAbrir, onBuscar, onFunil, onResultados }: { onA
           <span className="hs-azul"><b>{hoje.chamados}</b>{hoje.chamados === 1 ? "chamado" : "chamados"} hoje</span>
           <span className="hs-laranja"><b>{hoje.reunioes}</b>{hoje.reunioes === 1 ? "reunião" : "reuniões"} hoje</span>
           <span className="hs-verde"><b>{hoje.fechados}</b>{hoje.fechados === 1 ? "fechado" : "fechados"} hoje</span>
-          <span className="destaque"><b>{reais(semana.faturado)}</b>faturado na semana</span>
+          <span className="destaque"><b>{reais(hoje.faturado)}</b>fechado hoje</span>
+          <span className="destaque fraco"><b>{reais(semana.faturado)}</b>na semana</span>
         </button>
       </section>
 

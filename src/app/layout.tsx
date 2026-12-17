@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   applicationName: "Mindstrat",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/favicon.png", sizes: "32x32" }, { url: "/icone-192.png", sizes: "192x192" }],
-    apple: "/apple-touch-icon.png",
+    icon: [{ url: "/favicon.png?v=2", sizes: "32x32" }, { url: "/icone-192.png?v=2", sizes: "192x192" }],
+    apple: "/apple-touch-icon.png?v=2",
   },
   appleWebApp: { capable: true, title: "Mindstrat", statusBarStyle: "black-translucent" },
 };
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#16181d",
+  themeColor: "#06103f",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

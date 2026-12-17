@@ -62,7 +62,7 @@ export default function Home() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  if (sessao === "verificando") return <div className="tela-carregando"><span className="spinner" /></div>;
+  if (sessao === "verificando") return <div className="tela-carregando"><img className="splash-logo" src="/icone-512.png?v=2" alt="Mindstrat" /><span className="spinner" /></div>;
   if (sessao === "fora") return <Login />;
   if (sessao === "nova-senha") return <NovaSenha onPronto={() => setSessao("dentro")} />;
   return <App email={email} foto={foto} setFoto={setFoto} />;
@@ -211,7 +211,7 @@ function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (
     <div className="app">
       <aside className="side">
         <div className="marca">
-          <img className="marca-sinal marca-img" src="/logo-m.png" alt="" aria-hidden />
+          <img className="marca-sinal marca-img" src="/logo-m.png?v=2" alt="" aria-hidden />
           <div>
             <b>Mindstrat</b>
             <small>Prospector</small>
@@ -260,7 +260,7 @@ function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (
         {rota.tela !== "hoje" ? (
           <button className="voltar" onClick={voltar}><IcVoltar /> Voltar</button>
         ) : (
-          <div className="marca mini"><img className="marca-sinal marca-img" src="/logo-m.png" alt="" aria-hidden /><b>Mindstrat</b></div>
+          <div className="marca mini"><img className="marca-sinal marca-img" src="/logo-m.png?v=2" alt="" aria-hidden /><b>Mindstrat</b></div>
         )}
         <span className="barra-titulo">{rota.tela !== "hoje" ? TITULO[rota.tela] : ""}</span>
         <span className="barra-acoes">
@@ -275,7 +275,7 @@ function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (
           <button className="voltar voltar-desk" onClick={voltar}><IcVoltar /> Voltar</button>
         )}
         {carregando ? (
-          <div className="carregando"><span className="spinner" /> Carregando seus dados...</div>
+          <div className="carregando"><img className="carregando-logo" src="/logo-m.png?v=2" alt="" /> <span className="spinner" /> Carregando seus dados...</div>
         ) : rota.tela === "hoje" ? (
           <Hoje onAbrir={abrirFicha} onBuscar={() => ir({ tela: "buscar" })} onFunil={() => ir({ tela: "funil" })} onResultados={() => ir({ tela: "resultados" })} />
         ) : rota.tela === "leads" || rota.tela === "funil" ? (

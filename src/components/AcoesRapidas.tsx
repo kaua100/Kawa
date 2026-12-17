@@ -78,7 +78,7 @@ export function BotaoMaps({ lead, compacto }: { lead: Lead; compacto?: boolean }
 
 export function SeloTemperatura({ lead, dados, mostrarPontos = false }: { lead?: Lead; dados?: DadosQualificacao; mostrarPontos?: boolean; soBarras?: boolean }) {
   const q = qualificar((dados ?? lead)!);
-  const nome = q.temperatura === "quente" ? "Lead quente" : q.temperatura === "morno" ? "Lead morno" : "Lead frio";
+  const nome = q.temperatura === "quente" ? "Quente" : q.temperatura === "morno" ? "Morno" : "Frio";
   const ic = q.temperatura === "quente" ? "🔥" : q.temperatura === "morno" ? "☀️" : "❄️";
   return (
     <span className={`termo-pill t-${q.temperatura}`} title={q.motivos.length ? q.motivos.join("\n") : "Poucos sinais de interesse"}>

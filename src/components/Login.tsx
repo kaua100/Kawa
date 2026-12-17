@@ -53,7 +53,7 @@ export default function Login() {
     <div className="login-fundo">
       <section className="login-lado" aria-hidden={false}>
         <div className="marca">
-          <img className="marca-sinal marca-img" src="/logo-m.png" alt="" aria-hidden />
+          <img className="marca-sinal marca-img" src="/logo-m.png?v=2" alt="" aria-hidden />
           <div>
             <b>Mindstrat</b>
             <small>Prospector</small>
