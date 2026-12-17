@@ -23,7 +23,7 @@ export interface Pais {
 }
 
 export const PAISES: Record<PaisId, Pais> = {
-  BR: { id: "BR", nome: "Brasil", bandeira: "🇧🇷", lingua: "pt", locale: "pt-BR", idiomaNome: "Português", nomeBusca: "Brasil", ddi: "55", moeda: "BRL", fuso: "America/Sao_Paulo", regiao: "Estado", tld: ".com.br", apifyIdioma: "pt-BR", site: [700, 1100] },
+  BR: { id: "BR", nome: "Brasil", bandeira: "🇧🇷", lingua: "pt", locale: "pt-BR", idiomaNome: "Português", nomeBusca: "Brasil", ddi: "55", moeda: "BRL", fuso: "America/Sao_Paulo", regiao: "Estado", tld: ".com.br", apifyIdioma: "pt-BR", site: [700, 900] },
   US: { id: "US", nome: "Estados Unidos", bandeira: "🇺🇸", lingua: "en", locale: "en-US", idiomaNome: "Inglês", nomeBusca: "United States", ddi: "1", moeda: "USD", fuso: "America/New_York", regiao: "Estado", tld: ".com", apifyIdioma: "en", site: [500, 1500] },
   CA: { id: "CA", nome: "Canadá", bandeira: "🇨🇦", lingua: "en", locale: "en-CA", idiomaNome: "Inglês", nomeBusca: "Canada", ddi: "1", moeda: "CAD", fuso: "America/Toronto", regiao: "Província", tld: ".ca", apifyIdioma: "en", site: [600, 1800] },
   GB: { id: "GB", nome: "Reino Unido", bandeira: "🇬🇧", lingua: "en", locale: "en-GB", idiomaNome: "Inglês", nomeBusca: "United Kingdom", ddi: "44", moeda: "GBP", fuso: "Europe/London", regiao: "Condado", tld: ".co.uk", apifyIdioma: "en", site: [400, 1200] },
@@ -48,7 +48,7 @@ export function horaNoPais(p: Pais, agora = new Date()) {
 
 /**
  * Converte um valor em reais para a moeda e o nível de preço do país, na mesma proporção
- * da faixa de um site institucional (ex.: R$ 700–1.100 no Brasil ≈ US$ 500–1.500 nos EUA).
+ * da faixa de um site institucional (ex.: R$ 700–900 no Brasil ≈ US$ 500–1.500 nos EUA).
  */
 export function precoNoPais(valorBRL: number, p: Pais) {
   if (p.id === "BR") return valorBRL;

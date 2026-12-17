@@ -341,12 +341,12 @@ export const qualificarLead = (l: Lead) => qualificar(l);
 
 /* ---------- Sugestão de preço ---------- */
 
-/** Faixa de preço por serviço (R$). Tudo entre R$ 700 e R$ 1.100 (+ R$ 40/ano do domínio, sem mensalidade). */
+/** Faixa de preço por serviço (R$). Tudo entre R$ 700 e R$ 900, a maioria entre 700 e 800 (+ R$ 40/ano do domínio, sem mensalidade). */
 export const PRECO_BASE: Record<Lead["servicoInteresse"], { min: number; max: number; mensal?: boolean; nota: string }> = {
-  "landing-page": { min: 700, max: 1000, nota: "landing page" },
-  site: { min: 700, max: 1100, nota: "site institucional" },
-  "loja-virtual": { min: 900, max: 1100, nota: "loja virtual" },
-  sistema: { min: 800, max: 1100, nota: "agenda online" },
+  "landing-page": { min: 700, max: 800, nota: "landing page" },
+  site: { min: 700, max: 900, nota: "site institucional" },
+  "loja-virtual": { min: 800, max: 900, nota: "loja virtual" },
+  sistema: { min: 750, max: 900, nota: "agenda online" },
   "trafego-pago": { min: 700, max: 1200, mensal: true, nota: "gestão mensal de anúncios" },
 };
 
@@ -374,7 +374,7 @@ export interface Preco {
 const arredondar = (v: number) => Math.round(v / 50) * 50;
 
 /**
- * Quanto cobrar por esse lead, entre R$ 700 e R$ 1.100.
+ * Quanto cobrar por esse lead, entre R$ 700 e R$ 900.
  * O potencial (0 a 100%) posiciona o preço dentro da faixa do serviço:
  * nicho, cidade grande, tamanho do negócio no Google, reputação e Instagram.
  */
@@ -400,7 +400,7 @@ export function sugerirPreco(lead: Lead): Preco {
 
   pot = Math.max(0, Math.min(1, pot));
   const pais = paisDoLead(lead);
-  const sugerido = precoNoPais(Math.min(1100, Math.max(700, arredondar(base.min + (base.max - base.min) * pot))), pais);
+  const sugerido = precoNoPais(Math.min(900, Math.max(700, arredondar(base.min + (base.max - base.min) * pot))), pais);
   return {
     sugerido,
     min: precoNoPais(base.min, pais),
