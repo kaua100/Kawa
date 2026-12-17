@@ -283,7 +283,7 @@ function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (
         ) : rota.tela === "buscar" ? (
           <BuscarLeads onImportados={() => ir({ tela: "hoje" })} onAbrir={abrirFicha} />
         ) : rota.tela === "resultados" ? (
-          <Resultados />
+          <Resultados onAbrir={abrirFicha} />
         ) : rota.tela === "conversas" ? (
           <Conversas abrirChave={rota.conversa} onAbrirLead={abrirFicha} onConectar={() => ir({ tela: "config" })} />
         ) : rota.tela === "sites" ? (

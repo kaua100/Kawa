@@ -1400,3 +1400,19 @@ body {
 .achado-info b { font-size: 18px; display: flex; align-items: center; gap: 8px; }
 .achado-emoji { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; font-size: 22px; background: color-mix(in srgb, var(--cl, #2f7bff) 18%, #fff); flex: none; }
 .busca-form { background: linear-gradient(150deg, #e6eeff, #ffffff 60%, #f1ecff) !important; }
+
+/* Métricas: clicar e ver os leads */
+.taxa > button { text-align: left; cursor: pointer; font: inherit; color: inherit; border: 1px solid #c9d8f7; border-radius: var(--raio); padding: 14px 16px; }
+.taxa > button:active { transform: scale(.98); }
+.sm-clica { display: block; width: 100%; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.sm-ver { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 800; color: var(--cor); background: color-mix(in srgb, var(--cor) 12%, #fff); border-radius: 99px; padding: 4px 12px; }
+.sm-leads { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sm-lead { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; font: inherit; color: inherit; background: #fff; border: 1.5px solid color-mix(in srgb, var(--cor) 35%, #dde6f7); border-left: 5px solid var(--cor); border-radius: 14px; padding: 10px 12px; }
+.sm-lead:active { transform: scale(.99); }
+.sm-lead-ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; background: color-mix(in srgb, var(--cor) 14%, #fff); flex: none; }
+.sm-lead-nome { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sm-lead-nome b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-lead-nome small { color: var(--suave); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-lead-valor { color: var(--verde-dinheiro); font-family: var(--f-titulo); font-size: 17px; white-space: nowrap; }
+.sm-lead-ir { font-size: 26px; color: var(--cor); line-height: 1; }
+@media (max-width: 560px) { .sm-lead .termo-pill { display: none; } .sm-lead-valor { font-size: 15px; } }

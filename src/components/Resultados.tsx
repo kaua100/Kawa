@@ -6,6 +6,9 @@ import { paisDoLead } from "@/lib/paises";
 import type { Lead } from "@/lib/types";
 import { segmentoPorId } from "@/lib/catalogo";
 import { useEstado } from "@/lib/store";
+import { SeloTemperatura } from "./AcoesRapidas";
+import { ICONE_NICHO } from "@/lib/icones-nicho";
+import { valorTexto } from "@/lib/acoes";
 
 const PERIODOS: { id: Periodo; nome: string }[] = [
   { id: "hoje", nome: "Hoje" },
@@ -16,9 +19,14 @@ const PERIODOS: { id: Periodo; nome: string }[] = [
 
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "0%");
 
-export default function Resultados() {
+export default function Resultados({ onAbrir }: { onAbrir: (id: string) => void }) {
   const { leads } = useEstado();
   const [periodo, setPeriodo] = useState<Periodo>("hoje");
+  const [aberta, setAberta] = useState<string | null>(null);
+  const abrir = (k: string) => {
+    setAberta((a) => (a === k ? null : k));
+    setTimeout(() => document.getElementById(`sit-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  };
   // Vira o dia com o app aberto: zera sozinho.
   const [dia, setDia] = useState(() => new Date().toDateString());
   useEffect(() => {
@@ -66,9 +74,9 @@ export default function Resultados() {
       </section>
 
       <div className="taxa">
-        <div className="st-fechado"><strong>{pct(sit.fechado.qtd, decididos)}</strong><span>Taxa de fechamento</span></div>
-        <div className="st-interessado"><strong>{sit.negociacao.qtd}</strong><span>Em negociação</span></div>
-        <div className="st-sem-retorno"><strong>{pct(sit.semRetorno.qtd, sit.total - sit.novo.qtd)}</strong><span>Sem retorno</span></div>
+        <button className="st-fechado" onClick={() => abrir("Fechados")}><strong>{pct(sit.fechado.qtd, decididos)}</strong><span>Taxa de fechamento · ver</span></button>
+        <button className="st-interessado" onClick={() => abrir("Em negociação")}><strong>{sit.negociacao.qtd}</strong><span>Em negociação · ver</span></button>
+        <button className="st-sem-retorno" onClick={() => abrir("Sem retorno")}><strong>{pct(sit.semRetorno.qtd, sit.total - sit.novo.qtd)}</strong><span>Sem retorno · ver</span></button>
       </div>
 
       <section className="card pad" style={{ marginBottom: 16 }}>
@@ -82,7 +90,8 @@ export default function Resultados() {
             { cls: "st-perdido", nome: "Não fechou", d: sit.perdido, din: "" },
             { cls: "st-novo", nome: "Novos (ainda não chamados)", d: sit.novo, din: null },
           ].map((x) => (
-            <li key={x.nome} className={x.cls}>
+            <li key={x.nome} className={`${x.cls} ${aberta === x.nome ? "aberta" : ""}`} id={`sit-${x.nome}`}>
+              <button className="sm-clica" onClick={() => abrir(x.nome)} aria-expanded={aberta === x.nome}>
               <div className="sm-topo">
                 <span className="sm-nome">{x.nome}</span>
                 <span className="sm-num">{x.d.qtd}<small>{pct(x.d.qtd, sit.total)}</small></span>
@@ -92,6 +101,24 @@ export default function Resultados() {
                 <span className={`sm-dinheiro ${x.din}`}>
                   {x.nome === "Fechados" ? `${reais(x.d.valor)} no bolso` : x.nome === "Não fechou" ? `${reais(x.d.valor)} que não entraram` : `${reais(x.d.valor)} em jogo`}
                 </span>
+              )}
+              {x.d.qtd > 0 && <span className="sm-ver">{aberta === x.nome ? "Fechar ▲" : `Ver ${x.d.qtd === 1 ? "o lead" : `os ${x.d.qtd} leads`} ▼`}</span>}
+              </button>
+              {aberta === x.nome && (
+                <ul className="sm-leads">
+                  {x.d.leads.length === 0 && <li className="dica">Nenhum lead aqui.</li>}
+                  {x.d.leads.map((l) => (
+                    <li key={l.id}>
+                      <button className="sm-lead" onClick={() => onAbrir(l.id)}>
+                        <span className="sm-lead-ic" aria-hidden>{ICONE_NICHO[l.segmento]}</span>
+                        <span className="sm-lead-nome"><b>{l.empresa}</b><small>{segmentoPorId(l.segmento).nome}{l.cidade ? `, ${l.cidade.split("/")[0]}` : ""}</small></span>
+                        <SeloTemperatura lead={l} />
+                        <strong className="sm-lead-valor">{valorTexto(l, l.valor ?? sugerirPreco(l).sugerido)}</strong>
+                        <span className="sm-lead-ir" aria-hidden>›</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               )}
             </li>
           ))}
@@ -152,12 +179,12 @@ export default function Resultados() {
   );
 }
 
-interface Fatia { qtd: number; valor: number }
+interface Fatia { qtd: number; valor: number; leads: Lead[] }
 
 /** Conta os leads pela situação atual. No período, entra o lead que chegou nessa situação dentro dele. */
 function situacoes(leads: Lead[], periodo: Periodo) {
   const ini = inicioPeriodo(periodo);
-  const z = (): Fatia => ({ qtd: 0, valor: 0 });
+  const z = (): Fatia => ({ qtd: 0, valor: 0, leads: [] });
   const r = { fechado: z(), negociacao: z(), contatado: z(), semRetorno: z(), perdido: z(), novo: z(), total: 0 };
   for (const l of leads) {
     const quando = l.marcos?.[l.status] ?? l.criadoEm;
@@ -171,6 +198,7 @@ function situacoes(leads: Lead[], periodo: Periodo) {
       : l.status === "perdido" ? r.perdido
       : r.novo;
     f.qtd++;
+    f.leads.push(l);
     if (f === r.fechado) f.valor += paisDoLead(l).id === "BR" ? l.valor ?? 0 : 0;
     else f.valor += valor;
     r.total++;
