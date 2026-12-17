@@ -245,182 +245,147 @@ A dúvida é porque reparei que ${c.siteStatus === "nao-encontrado" ? "ainda nã
       },
       {
         id: "rot-permissao",
-        titulo: "Pedir para mostrar",
-        quando: "",
+        titulo: "Mostrar a ideia",
+        quando: "Depois que responderem a dúvida.",
         categoria: "whatsapp",
-        texto: (c) => `Tenho uma ideia que pode ajudar ${c.empresa} a aparecer melhor no Google e receber mais clientes direto no WhatsApp.
+        texto: (c) => `Entendi! Justamente essa é a ideia.
 
-Posso mostrar para vocês como funciona?`,
+A gente montou uma ideia de como poderia ficar o site de vocês, pra quem procura ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""} encontrar vocês no Google e chamar direto no WhatsApp.
+
+Posso mostrar pra vocês?`,
         trad: {
-          en: (c) => `I have an idea that could help ${c.empresa} show up better on Google and get more customers messaging you directly on WhatsApp.
+          en: (c) => `Got it! That's exactly the idea.
 
-Can I show you how it works?`,
-          es: (c) => `Tengo una idea que puede ayudar a ${c.empresa} a aparecer mejor en Google y recibir más clientes directamente por WhatsApp.
+We put together an idea of what your website could look like, so people searching for a ${c.termo}${c.cidade ? ` in ${c.cidade}` : ""} find you on Google and message you on WhatsApp.
 
-¿Os puedo enseñar cómo funciona?`,
-          "pt-PT": (c) => `Tenho uma ideia que pode ajudar ${c.empresa} a aparecer melhor no Google e a receber mais clientes diretamente no WhatsApp.
+Can I show you?`,
+          es: (c) => `¡Entiendo! Justamente esa es la idea.
 
-Posso mostrar-vos como funciona?`,
-        }
+Preparamos una idea de cómo podría quedar vuestra web, para que quien busca ${c.termo}${c.cidade ? ` en ${c.cidade}` : ""} os encuentre en Google y os escriba por WhatsApp.
+
+¿Os la puedo enseñar?`,
+          "pt-PT": (c) => `Percebo! É precisamente essa a ideia.
+
+Preparámos uma ideia de como poderia ficar o vosso site, para quem procura ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""} vos encontrar no Google e falar convosco pelo WhatsApp.
+
+Posso mostrar-vos?`,
+        },
       },
       {
         id: "rot-modelo",
         titulo: "Enviar o modelo",
-        quando: "",
+        quando: "Cole o link do site de demonstração na ficha do lead.",
         categoria: "site-demonstrativo",
-        texto: (c) =>
-          c.linkDemo
-            ? `Perfeito! Montei um modelo de como ficaria o site de ${c.empresa}:
+        texto: (c) => `Esse é o modelo de como ficaria:
 
-${c.linkDemo}
-
-Abram no celular e deem uma olhada com calma. Depois me digam o que acharam?`
-            : `Perfeito! Vou montar um modelo de como ficaria o site de ${c.empresa}, com a cara de vocês, e mando ainda hoje. Pode ser?`,
+${c.linkDemo || "[link do modelo]"}`,
         trad: {
-          en: (c) =>
-            c.linkDemo
-              ? `Perfect! I put together a sample of what the ${c.empresa} website could look like:
+          en: (c) => `Here's a sample of how it could look:
 
-${c.linkDemo}
+${c.linkDemo || "[sample link]"}`,
+          es: (c) => `Este es el modelo de cómo quedaría:
 
-Open it on your phone and take your time. Let me know what you think?`
-              : `Perfect! I'll put together a sample of what the ${c.empresa} website could look like, in your style, and send it over today. Sound good?`,
-          es: (c) =>
-            c.linkDemo
-              ? `¡Perfecto! He preparado un modelo de cómo quedaría la web de ${c.empresa}:
+${c.linkDemo || "[enlace del modelo]"}`,
+          "pt-PT": (c) => `Este é o modelo de como ficaria:
 
-${c.linkDemo}
-
-Abridlo en el móvil y miradlo con calma. ¿Luego me decís qué os parece?`
-              : `¡Perfecto! Voy a preparar un modelo de cómo quedaría la web de ${c.empresa}, con vuestro estilo, y os lo mando hoy mismo. ¿Os parece?`,
-          "pt-PT": (c) =>
-            c.linkDemo
-              ? `Perfeito! Preparei um modelo de como ficaria o site de ${c.empresa}:
-
-${c.linkDemo}
-
-Abra no telemóvel e veja com calma. Depois diz-me o que achou?`
-              : `Perfeito! Vou preparar um modelo de como ficaria o site de ${c.empresa}, com a vossa cara, e envio ainda hoje. Pode ser?`,
-        }
+${c.linkDemo || "[link do modelo]"}`,
+        },
       },
       {
         id: "rot-explica",
-        titulo: "Explicar o site",
-        quando: "",
+        titulo: "O que está incluído",
+        quando: "Depois que virem o modelo.",
         categoria: "proposta",
-        texto: (c) => `Funciona assim: o site mostra ${c.seg.oQueMostrar}, e tem um botão que leva o cliente direto para o WhatsApp de vocês.
+        texto: (c) => `O site já vem com:
+• Serviços, fotos, avaliações e localização
+• Botão direto pro WhatsApp de vocês
+• Domínio próprio (${c.site_})
+• Hospedagem
 
-Ele fica cadastrado no Google, então quando alguém procurar ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""}, ${c.empresa} aparece com mais destaque, na frente de quem não tem site. Hoje os concorrentes que já estão bem posicionados no Google acabam recebendo esses clientes.
-
-Na prática: mais gente encontra vocês, confia mais e chama para fechar.`,
+Fica pronto e no ar em até 4 dias úteis.`,
         trad: {
-          en: (c) => `Here's how it works: the website shows ${c.seg.oQueMostrar}, with a button that takes customers straight to your WhatsApp.
+          en: (c) => `The website comes with:
+• Services, photos, reviews and location
+• A button straight to your WhatsApp
+• Your own domain (${c.site_})
+• Hosting
 
-It's set up on Google, so when someone searches for a ${c.termo}${c.cidade ? ` in ${c.cidade}` : ""}, ${c.empresa} stands out ahead of businesses without a website. Right now, the competitors who already rank well on Google are the ones getting those customers.
+It's ready and live within 4 business days.`,
+          es: (c) => `La web incluye:
+• Servicios, fotos, reseñas y ubicación
+• Botón directo a vuestro WhatsApp
+• Dominio propio (${c.site_})
+• Alojamiento
 
-In short: more people find you, trust you more and reach out to book.`,
-          es: (c) => `Funciona así: la web muestra ${c.seg.oQueMostrar}, y tiene un botón que lleva al cliente directamente a vuestro WhatsApp.
+Queda lista y publicada en un máximo de 4 días hábiles.`,
+          "pt-PT": (c) => `O site já inclui:
+• Serviços, fotos, avaliações e localização
+• Botão direto para o vosso WhatsApp
+• Domínio próprio (${c.site_})
+• Alojamento
 
-Queda registrada en Google, así que cuando alguien busque ${c.termo}${c.cidade ? ` en ${c.cidade}` : ""}, ${c.empresa} aparece con más protagonismo, por delante de quien no tiene web. Hoy los competidores que ya están bien posicionados en Google se quedan con esos clientes.
-
-En la práctica: más gente os encuentra, confía más y os escribe para contratar.`,
-          "pt-PT": (c) => `Funciona assim: o site mostra ${c.seg.oQueMostrar}, e tem um botão que leva o cliente diretamente para o vosso WhatsApp.
-
-Fica registado no Google, por isso quando alguém procurar ${c.termo}${c.cidade ? ` em ${c.cidade}` : ""}, ${c.empresa} aparece com mais destaque, à frente de quem não tem site. Hoje os concorrentes que já estão bem posicionados no Google acabam por ficar com esses clientes.
-
-Na prática: mais gente vos encontra, confia mais e contacta-vos para avançar.`,
-        }
+Fica pronto e online em até 4 dias úteis.`,
+        },
       },
       {
         id: "rot-valor",
         titulo: "Passar o valor",
-        quando: "",
+        quando: "Se perguntarem o valor.",
         categoria: "fechamento",
-        texto: (c) => `Para deixar tudo pronto, o investimento fica:
-• ${c.preco} à vista no Pix
-• ou ${c.parcelas}
+        texto: (c) => `Para deixar tudo pronto, o investimento é de ${c.preco} no Pix ou ${c.parcelas}.
 
-Já inclui:
-• Site completo, funcionando no celular e no computador
-• Domínio próprio (${c.site_})
-• Hospedagem
-• Ajustes até ficar do jeito de vocês
+Já inclui site, domínio e hospedagem. Sem mensalidade, só R$ 40 por ano do domínio. Fica completo em até 4 dias úteis.
 
-Sem mensalidade. Depois, só R$ 40 por ano para renovar o domínio.
-
-Fica pronto em até 7 dias. Posso dar andamento?`,
+Se gostarem, a gente já pode dar andamento e iniciar o projeto.`,
         trad: {
-          en: (c) => `To get everything ready, the investment is ${c.preco}, one-time.
-You pay 50% to start and 50% when the site is live.
+          en: (c) => `To get everything ready, the investment is ${c.preco}, one-time (50% to start, 50% when it's live).
 
-It includes:
-• A complete website that works on phones and computers
-• Your own domain (${c.site_})
-• Hosting for the first year
-• Adjustments until it's exactly how you want it
+It includes the website, domain and hosting, with no monthly fee. It's complete within 4 business days.
 
-It's ready within 7 days. Shall we go ahead?`,
-          es: (c) => `Para dejarlo todo listo, la inversión es de ${c.preco}, en un único pago.
-Se paga el 50% al empezar y el 50% cuando la web esté publicada.
+If you like it, we can get started right away.`,
+          es: (c) => `Para dejarlo todo listo, la inversión es de ${c.preco}, en un único pago (50% al empezar y 50% al publicar).
 
-Incluye:
-• Web completa, adaptada al móvil y al ordenador
-• Dominio propio (${c.site_})
-• Alojamiento del primer año
-• Ajustes hasta que quede como queréis
+Incluye web, dominio y alojamiento, sin cuota mensual. Queda completa en un máximo de 4 días hábiles.
 
-Está lista en un máximo de 7 días. ¿Avanzamos?`,
-          "pt-PT": (c) => `Para deixar tudo pronto, o investimento é de ${c.preco}, num único pagamento.
-Paga 50% para começar e 50% quando o site estiver online.
+Si os gusta, podemos empezar el proyecto ya.`,
+          "pt-PT": (c) => `Para deixar tudo pronto, o investimento é de ${c.preco}, num único pagamento (50% para começar e 50% quando estiver online).
 
-Inclui:
-• Site completo, a funcionar no telemóvel e no computador
-• Domínio próprio (${c.site_})
-• Alojamento do primeiro ano
-• Ajustes até ficar à vossa medida
+Inclui site, domínio e alojamento, sem mensalidade. Fica completo em até 4 dias úteis.
 
-Fica pronto em até 7 dias. Posso avançar?`,
-        }
+Se gostarem, podemos avançar e começar o projeto.`,
+        },
       },
       {
         id: "fechamento",
         titulo: "Fechar",
-        quando: "",
+        quando: "Quando aceitarem.",
         categoria: "fechamento",
-        texto: (c) => `Fechado! Então já podemos começar o projeto de ${c.empresa}.
-
-Para deixar o site com a cara de vocês, me mandem:
-1. Logo e fotos
-2. As informações que vão no site (${c.seg.oQueMostrar})
-3. O comprovante da entrada
-
-Com isso eu já registro o ${c.site_} e coloco o site de vocês no ar.`,
+        texto: () => `Perfeito! Para darmos início ao projeto, me mandem:
+• Logo e fotos
+• Nome do responsável
+• CPF ou CNPJ
+• E-mail (pessoal ou da empresa)
+• Telefone`,
         trad: {
-          en: (c) => `Great${c.vc}! Then we can get started on the ${c.empresa} project.
-
-To make the site feel like yours, please send me:
-1. Your logo and photos
-2. The information for the site (${c.seg.oQueMostrar})
-3. Proof of the first payment
-
-With that, I'll register ${c.site_} and get your site live.`,
-          es: (c) => `¡Perfecto${c.vc}! Entonces ya podemos empezar el proyecto de ${c.empresa}.
-
-Para que la web tenga vuestro estilo, envíame:
-1. El logo y fotos
-2. La información que irá en la web (${c.seg.oQueMostrar})
-3. El justificante del primer pago
-
-Con eso registro ${c.site_} y publico vuestra web.`,
-          "pt-PT": (c) => `Combinado${c.vc}! Então já podemos começar o projeto de ${c.empresa}.
-
-Para o site ficar com a vossa cara, envie-me:
-1. Logótipo e fotografias
-2. As informações que vão no site (${c.seg.oQueMostrar})
-3. O comprovativo do primeiro pagamento
-
-Com isso registo o ${c.site_} e coloco o vosso site online.`,
-        }
+          en: () => `Great! To get the project started, please send me:
+• Your logo and photos
+• Name of the person responsible
+• Business registration number
+• Email
+• Phone number`,
+          es: () => `¡Perfecto! Para empezar el proyecto, mandadme:
+• Logo y fotos
+• Nombre del responsable
+• NIF/CIF
+• Email (personal o de la empresa)
+• Teléfono`,
+          "pt-PT": () => `Perfeito! Para darmos início ao projeto, enviem-me:
+• Logótipo e fotos
+• Nome do responsável
+• NIF
+• Email (pessoal ou da empresa)
+• Telefone`,
+        },
       },
       {
         id: "primeira-direta",

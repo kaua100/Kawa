@@ -49,7 +49,7 @@ export const ROTEIROS: Record<RotaId, { nome: string; passos: Passo[] }> = {
       { msg: "rot-apresentacao", nome: "A dúvida", dica: "" },
       { msg: "rot-permissao", nome: "Mostrar", dica: "" },
       { msg: "rot-modelo", nome: "Modelo", dica: "" },
-      { msg: "rot-explica", nome: "Explicar", dica: "" },
+      { msg: "rot-explica", nome: "Incluído", dica: "" },
       { msg: "rot-valor", nome: "Valor", dica: "" },
       { msg: "fechamento", nome: "Fechar", dica: "" },
     ],
@@ -59,7 +59,7 @@ export const ROTEIROS: Record<RotaId, { nome: string; passos: Passo[] }> = {
     passos: [
       { msg: "primeira-direta", nome: "Oi", dica: "" },
       { msg: "rot-modelo", nome: "Modelo", dica: "" },
-      { msg: "rot-explica", nome: "Explicar", dica: "" },
+      { msg: "rot-explica", nome: "Incluído", dica: "" },
       { msg: "rot-valor", nome: "Valor", dica: "" },
       { msg: "fechamento", nome: "Fechar", dica: "" },
     ],
