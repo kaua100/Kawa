@@ -2,14 +2,22 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mindstrat-prospector.vercel.app"),
   title: "Mindstrat Prospector",
   description: "Prospecção de clientes para sites: busca no Maps, mensagens prontas no WhatsApp e resultados.",
   applicationName: "Mindstrat",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/favicon.png?v=2", sizes: "32x32" }, { url: "/icone-192.png?v=2", sizes: "192x192" }],
-    apple: "/apple-touch-icon.png?v=2",
+    icon: [{ url: "/favicon.ico" }, { url: "/ms-favicon-32.png", sizes: "32x32" }, { url: "/ms-logo-192.png", sizes: "192x192" }],
+    shortcut: "/favicon.ico",
+    apple: "/ms-apple-180.png",
   },
+  openGraph: {
+    title: "Mindstrat Prospector",
+    description: "Prospecção de clientes para sites.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og-image.jpg"] },
   appleWebApp: { capable: true, title: "Mindstrat", statusBarStyle: "black-translucent" },
 };
 

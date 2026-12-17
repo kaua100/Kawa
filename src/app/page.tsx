@@ -62,7 +62,7 @@ export default function Home() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  if (sessao === "verificando") return <div className="tela-carregando"><img className="splash-logo" src="/icone-512.png?v=2" alt="Mindstrat" /><span className="spinner" /></div>;
+  if (sessao === "verificando") return <div className="tela-carregando"><img className="splash-logo" src="/ms-logo-512.png" alt="Mindstrat" /><span className="spinner" /></div>;
   if (sessao === "fora") return <Login />;
   if (sessao === "nova-senha") return <NovaSenha onPronto={() => setSessao("dentro")} />;
   return <App email={email} foto={foto} setFoto={setFoto} />;
