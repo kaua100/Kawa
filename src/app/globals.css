@@ -1427,3 +1427,49 @@ body {
 .apify-config { margin-bottom: 16px; }
 .apify-config h2 { margin: 0 0 6px; font-family: var(--f-titulo); }
 .apify-config .contas { margin-top: 12px; }
+
+/* =========================================================
+   Azul forte Mindstrat
+   ========================================================= */
+body {
+  background:
+    radial-gradient(900px 520px at 100% -10%, rgba(29, 78, 216, .55), transparent 60%),
+    radial-gradient(800px 520px at -10% 110%, rgba(11, 42, 143, .40), transparent 60%),
+    radial-gradient(rgba(29, 78, 216, .22) 1.2px, transparent 1.5px) 0 0 / 22px 22px,
+    linear-gradient(170deg, #c9dafc 0%, #dbe6ff 45%, #cfe0ff 100%) !important;
+  background-attachment: fixed !important;
+}
+/* Barra de cima e lateral em azul forte */
+.side, [data-tema] .side { background: linear-gradient(180deg, #0b2a8f, #1d4ed8) !important; color: #dbe6ff !important; border-right: 0 !important; }
+.side .marca, .side .conta, .side .nav-btn { color: #e8efff !important; }
+.side .nav-btn.ativo { background: rgba(255,255,255,.18) !important; color: #fff !important; }
+.side .nav-btn:hover { background: rgba(255,255,255,.1) !important; }
+.side .marca small, .side .conta small { color: #b9cbf5 !important; }
+.barra-mobile, [data-tema] .barra-mobile { background: linear-gradient(120deg, #0b2a8f, #1d4ed8) !important; color: #fff !important; border-bottom: 0 !important; }
+.barra-mobile .voltar, .barra-mobile .sair-mobile, .barra-mobile .barra-titulo, .barra-mobile .marca, .barra-mobile .marca b { color: #fff !important; }
+.avatar-mobile { border-color: #fff !important; }
+/* Menu de baixo azul */
+@media (max-width: 820px) {
+  .nav-mobile { background: linear-gradient(120deg, #0b2a8f, #1d4ed8) !important; border-top: 0 !important; }
+  .nav-mobile button { color: #c7d6fb !important; }
+  .nav-mobile button.ativo { color: #fff !important; }
+  .nav-mobile button.ativo .nm-icone { background: #fff !important; color: var(--nc) !important; }
+}
+/* Seções com mais azul */
+.card, .situacao, .dobra, .roteiro, .passo-card, .filtros-barra, .vazio, .faturado > div,
+.negocio:not(.neg-andamento):not(.neg-fechado):not(.neg-perdido) {
+  background:
+    radial-gradient(300px 180px at 100% 0%, rgba(29, 78, 216, .28), transparent 70%),
+    linear-gradient(160deg, #e3ecff, #f7faff 60%, #e9f0ff) !important;
+  border-color: #a9c1f2 !important;
+}
+.card, .situacao, .dobra, .roteiro { border-top: 5px solid #1d4ed8 !important; border-image: none !important; }
+.busca-form { background: linear-gradient(150deg, #d4e2ff, #f5f8ff 60%, #e1eaff) !important; }
+.topo h1, .secao-titulo, .rotulo { color: #0b2a8f !important; }
+.ficha { background: linear-gradient(180deg, #d9e5ff 0%, #eef3ff 50%, #e2ebff 100%) !important; }
+.ficha-topo { background: linear-gradient(120deg, #0b2a8f, #1d4ed8); color: #fff; }
+.ficha-topo h2, .ficha-topo .voltar { color: #fff !important; }
+.ficha-topo .nicho-sel { background: rgba(255,255,255,.15) !important; color: #fff !important; }
+.ficha-topo .nicho-sel option { color: #0f1a33; }
+.ficha-topo p span { color: #dbe6ff; }
+.hoje-cab { background: linear-gradient(130deg, #071d6b, #1d4ed8) !important; }
