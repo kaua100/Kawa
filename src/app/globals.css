@@ -1299,3 +1299,40 @@ body { font-size: 17px; }
 
 .marca-img { width: 40px !important; height: 40px !important; padding: 0 !important; background: none !important; object-fit: cover; border-radius: 10px; display: block; }
 .marca.mini .marca-img { width: 32px !important; height: 32px !important; border-radius: 8px; }
+
+/* =========================================================
+   Fundo branco com design azul Mindstrat (em todos os temas)
+   ========================================================= */
+:root, :root[data-tema] {
+  --papel: #f4f7ff; --sup: #ffffff; --sup-2: #f3f7ff; --linha: #dde6f7; --linha-forte: #c5d4ef;
+  --texto: #0f1a33; --suave: #55607a; --azul-ms: #1d4ed8; --azul-ms-2: #0b2a8f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root, :root[data-tema] {
+    --papel: #f4f7ff; --sup: #ffffff; --sup-2: #f3f7ff; --linha: #dde6f7; --linha-forte: #c5d4ef;
+    --texto: #0f1a33; --suave: #55607a; --marca-texto-suave: #e6eeff; --azul: #2563eb;
+    --sombra: 0 1px 0 rgba(15,26,51,.04), 0 12px 30px -18px rgba(29,78,216,.35);
+    color-scheme: light;
+  }
+}
+body {
+  background:
+    radial-gradient(900px 520px at 100% -10%, rgba(37, 99, 235, .16), transparent 60%),
+    radial-gradient(700px 480px at -10% 110%, rgba(29, 78, 216, .12), transparent 60%),
+    radial-gradient(rgba(29, 78, 216, .10) 1px, transparent 1.3px) 0 0 / 22px 22px,
+    #f7f9ff;
+  background-attachment: fixed;
+}
+.card, .situacao, .negocio:not(.neg-andamento):not(.neg-fechado):not(.neg-perdido), .dobra, .roteiro,
+.taxa > div, .faturado > div, .passo-card, .filtros-barra, .vazio {
+  background:
+    radial-gradient(420px 180px at 100% 0%, rgba(37, 99, 235, .10), transparent 70%),
+    linear-gradient(180deg, #ffffff, #fbfcff);
+  border-color: #d6e2fa;
+  box-shadow: 0 1px 0 rgba(15,26,51,.03), 0 14px 32px -22px rgba(29, 78, 216, .45);
+}
+.card, .situacao, .dobra, .roteiro, .taxa > div { border-top: 3px solid var(--azul-ms); }
+.faturado { background: #d6e2fa; border-color: #d6e2fa; }
+.rotulo, .situacao .rotulo { color: var(--azul-ms); }
+.topo h1, .secao-titulo { color: var(--azul-ms-2); }
