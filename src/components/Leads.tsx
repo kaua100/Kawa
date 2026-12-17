@@ -25,7 +25,7 @@ export default function Leads({ onAbrir, onBuscar, visaoInicial = "lista" }: Pro
   const [filtroSeg, setFiltroSeg] = useState("");
   const [filtroStatus, setFiltroStatus] = useState("");
   const [soSemSite, setSoSemSite] = useState(false);
-  const [ordem, setOrdem] = useState<"quentes" | "recentes" | "proximo" | "valor">("quentes");
+  const [ordem, setOrdem] = useState<"quentes" | "recentes" | "proximo" | "valor">("recentes");
   const [formulario, setFormulario] = useState<Lead | null>(null);
 
   const filtrados = useMemo(
@@ -83,10 +83,10 @@ export default function Leads({ onAbrir, onBuscar, visaoInicial = "lista" }: Pro
               </select>
             )}
             <select className="sel" value={ordem} onChange={(e) => setOrdem(e.target.value as typeof ordem)} aria-label="Ordenar">
+              <option value="recentes">Últimos prospectados</option>
               <option value="quentes">Mais quentes</option>
               <option value="valor">Maior valor</option>
               <option value="proximo">Próximo contato</option>
-              <option value="recentes">Mais recentes</option>
             </select>
             <label className="check">
               <input type="checkbox" checked={soSemSite} onChange={(e) => setSoSemSite(e.target.checked)} />
@@ -127,6 +127,19 @@ export default function Leads({ onAbrir, onBuscar, visaoInicial = "lista" }: Pro
   );
 }
 
+/** "Hoje, 16:05" / "Ontem, 16:05" / "15/12, 16:05" */
+function quandoProspectou(iso: string) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const hora = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  const dia = (x: Date) => x.toLocaleDateString("pt-BR");
+  const hoje = new Date();
+  const ontem = new Date(hoje.getTime() - 86400000);
+  if (dia(d) === dia(hoje)) return `Hoje, ${hora}`;
+  if (dia(d) === dia(ontem)) return `Ontem, ${hora}`;
+  return `${d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}, ${hora}`;
+}
+
 function Proximo({ lead }: { lead: Lead }) {
   const p = proximoEfetivo(lead);
   if (!p) return null;
@@ -149,6 +162,7 @@ function Lista({ leads, onAbrir }: { leads: Lead[]; onAbrir: (id: string) => voi
           onClick={() => onAbrir(l.id)}
           onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onAbrir(l.id))}
         >
+          {l.criadoEm && <span className="cl-quando">Prospectado: {quandoProspectou(l.criadoEm)}</span>}
           <div className="cl-topo">
             <Avatar nome={l.empresa} />
             <div className="cl-nome">
