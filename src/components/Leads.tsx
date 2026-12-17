@@ -193,7 +193,7 @@ function Lista({ leads, onAbrir }: { leads: Lead[]; onAbrir: (id: string) => voi
 }
 
 function Funil({ leads, onAbrir }: { leads: Lead[]; onAbrir: (id: string) => void }) {
-  const ativos = leads.filter((l) => l.status !== "perdido");
+  const ativos = leads.filter((l) => l.status !== "perdido" && l.status !== "sem-retorno");
   const perdidos = leads.length - ativos.length;
   return (
     <>
@@ -214,7 +214,7 @@ function Funil({ leads, onAbrir }: { leads: Lead[]; onAbrir: (id: string) => voi
           );
         })}
       </div>
-      {perdidos > 0 && <p className="dica" style={{ marginTop: 10 }}>{perdidos} {perdidos === 1 ? "perdido" : "perdidos"} fora do quadro</p>}
+      {perdidos > 0 && <p className="dica" style={{ marginTop: 10 }}>{perdidos} {perdidos === 1 ? "lead encerrado" : "leads encerrados"} (sem retorno ou não fechou) fora do quadro</p>}
     </>
   );
 }

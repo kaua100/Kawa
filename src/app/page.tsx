@@ -10,7 +10,7 @@ import Configuracoes from "@/components/Configuracoes";
 import { EscolherTema, TrocarTema } from "@/components/Temas";
 import Conversas from "@/components/Conversas";
 import CriarSites from "@/components/CriarSites";
-import { IcBusca, IcConfig, IcConversa, IcGrafico, IcHoje, IcLeads, IcMsg, IcSair, IcSites, IcVoltar } from "@/components/Icones";
+import { IcBusca, IcConfig, IcGrafico, IcHoje, IcLeads, IcSair, IcSites, IcVoltar } from "@/components/Icones";
 import Leads from "@/components/Leads";
 import Login, { NovaSenha } from "@/components/Login";
 import Resultados from "@/components/Resultados";
@@ -19,7 +19,7 @@ import { filaDeHoje } from "@/lib/acoes";
 import { carregarDados, definirVendedor, exportarDados, importarDados, limparDados, useEstado } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 import { montarConversas, useConversas, useRegistrarRespostas } from "@/lib/conversas";
-import { chaveFone, useZap } from "@/lib/zap";
+import { useZap } from "@/lib/zap";
 
 type Tela = "hoje" | "leads" | "funil" | "buscar" | "conversas" | "sites" | "central" | "resultados" | "config";
 
@@ -70,9 +70,7 @@ const NAV: { tela: Tela; nome: string; curto: string; Icone: () => React.ReactEl
   { tela: "hoje", nome: "Hoje", curto: "Hoje", Icone: IcHoje },
   { tela: "leads", nome: "Leads", curto: "Leads", Icone: IcLeads },
   { tela: "buscar", nome: "Buscar empresas", curto: "Buscar", Icone: IcBusca },
-  { tela: "conversas", nome: "Conversas", curto: "Conversas", Icone: IcConversa },
   { tela: "sites", nome: "Criar Sites", curto: "Sites", Icone: IcSites },
-  { tela: "central", nome: "Estratégia", curto: "Scripts", Icone: IcMsg },
   { tela: "resultados", nome: "Resultados", curto: "Métricas", Icone: IcGrafico },
 ];
 
@@ -281,7 +279,6 @@ function App({ email }: { email: string }) {
           onFechar={voltar}
           onMensagens={(id) => ir({ tela: "central", aba: "prontas", lead: id })}
           onCriarSite={(id) => ir({ tela: "sites", lead: id })}
-          onConversa={zap.configurado ? (id) => ir({ tela: "conversas", conversa: chaveFone(leads.find((l) => l.id === id)?.telefone ?? "") }) : undefined}
         />
       )}
 

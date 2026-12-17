@@ -19,7 +19,7 @@ import {
   textoDaMensagem,
   type RotaId,
   parcelado, valorTexto } from "@/lib/acoes";
-import { SEGMENTOS, STATUS, TIPOS_CONTATO, servicoPorId } from "@/lib/catalogo";
+import { SEGMENTOS, TIPOS_CONTATO, servicoPorId } from "@/lib/catalogo";
 import { ETAPAS } from "@/lib/prontas";
 import { adicionarContato, alterarLead, excluirContato, excluirLead, salvarLead, useEstado } from "@/lib/store";
 import type { Lead, TipoContato } from "@/lib/types";
@@ -79,16 +79,7 @@ export default function FichaLead({ leadId, onFechar, onMensagens, onConversa, o
         </header>
 
         <div className="ficha-corpo">
-          <div className="ficha-etapa">
-            <span className={`etapa-pill st-${lead.status}`} aria-hidden />
-            <select
-              value={lead.status}
-              onChange={(e) => salvarLead({ ...lead, status: e.target.value as Lead["status"] })}
-              aria-label="Etapa do lead"
-            >
-              {STATUS.map((st) => <option key={st.id} value={st.id}>{st.nome}</option>)}
-            </select>
-          </div>
+          <Situacao lead={lead} />
 
           <div className="ficha-site">
             <button
@@ -436,8 +427,9 @@ function Negocio({ lead }: { lead: Lead }) {
   const preco = sugerirPreco(lead);
   const fechado = lead.status === "fechado";
   return (
-    <section className="negocio">
+    <section className={`negocio ${fechado ? "neg-fechado" : ["interessado", "reuniao", "proposta"].includes(lead.status) ? "neg-andamento" : lead.status === "perdido" ? "neg-perdido" : ""}`}>
       <div className="preco">
+        <span className="neg-rot">{fechado ? "Fechado" : ["interessado", "reuniao", "proposta"].includes(lead.status) ? "Em negociação" : "Valor sugerido"}</span>
         <strong>{valorTexto(lead, lead.valor ?? preco.sugerido)}{preco.mensal ? "/mês" : ""}</strong>
         {!preco.mensal && paisDoLead(lead).id === "BR" && (() => {
           const p = parcelado(lead.valor ?? preco.sugerido);
@@ -483,6 +475,41 @@ function Negocio({ lead }: { lead: Lead }) {
             Usar {valorTexto(lead, preco.sugerido)}
           </button>
         )}
+      </div>
+    </section>
+  );
+}
+
+/** Botões grandes para marcar em que parte o lead está. Tudo vai para as métricas. */
+const SITUACOES: { id: Lead["status"]; nome: string; grupo: Lead["status"][]; icone: string }[] = [
+  { id: "novo", nome: "Novo", grupo: ["novo"], icone: "•" },
+  { id: "contatado", nome: "Contatado", grupo: ["contatado"], icone: "→" },
+  { id: "proposta", nome: "Em negociação", grupo: ["interessado", "reuniao", "proposta"], icone: "⇄" },
+  { id: "fechado", nome: "Fechado", grupo: ["fechado"], icone: "✓" },
+  { id: "sem-retorno", nome: "Sem retorno", grupo: ["sem-retorno"], icone: "…" },
+  { id: "perdido", nome: "Não fechou", grupo: ["perdido"], icone: "✕" },
+];
+
+function Situacao({ lead }: { lead: Lead }) {
+  const marcar = (s: (typeof SITUACOES)[number]) => {
+    if (s.grupo.includes(lead.status)) return;
+    const comValor = s.id === "proposta" || s.id === "fechado";
+    salvarLead({ ...lead, status: s.id, valor: comValor ? lead.valor ?? sugerirPreco(lead).sugerido : lead.valor });
+    avisar(`Marcado como ${s.nome}`);
+  };
+  return (
+    <section className="situacao" aria-label="Em que parte está este lead">
+      <span className="rotulo">Em que parte está?</span>
+      <div className="situacao-grade" role="radiogroup">
+        {SITUACOES.map((s) => {
+          const ativo = s.grupo.includes(lead.status);
+          return (
+            <button key={s.id} role="radio" aria-checked={ativo} className={`sit-btn st-${s.id} ${ativo ? "ativo" : ""}`} onClick={() => marcar(s)}>
+              <span className="sit-ic" aria-hidden>{s.icone}</span>
+              {s.nome}
+            </button>
+          );
+        })}
       </div>
     </section>
   );

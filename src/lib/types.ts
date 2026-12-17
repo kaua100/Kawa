@@ -75,6 +75,7 @@ export type StatusLead =
   | "reuniao"
   | "proposta"
   | "fechado"
+  | "sem-retorno"
   | "perdido";
 
 export type TipoContato =

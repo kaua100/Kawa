@@ -26,7 +26,9 @@
   --st-reuniao: #e07b39;
   --st-proposta: #7c5cc4;
   --st-fechado: #19a34a;
-  --st-perdido: #a9b1bf;
+  --st-sem-retorno: #e08a1e;
+  --st-perdido: #e5484d;
+  --verde-dinheiro: #16a34a;
   --quente: #e2483d;
   --morno: #e39a2d;
   --frio: #7fa3c9;
@@ -180,6 +182,7 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--tinta-3)
 .st-proposta { --cor: var(--st-proposta); }
 .st-fechado { --cor: var(--st-fechado); }
 .st-perdido { --cor: var(--st-perdido); }
+.st-sem-retorno { --cor: var(--st-sem-retorno); }
 
 .termo { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; white-space: nowrap; color: var(--t); }
 .termo-barras { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
@@ -1159,3 +1162,44 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--tinta-3)
 .estrategia-card ul li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--marca-texto); }
 .estrategia-card ul li span { color: var(--texto); }
 @media (max-width: 820px) { .estrategia-grade { grid-template-columns: 1fr; } }
+
+/* ---------- Situação do lead (botões grandes) ---------- */
+.situacao { background: var(--sup); border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px 16px; }
+.situacao .rotulo { margin: 0 0 10px; }
+.situacao-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sit-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 10px 8px; border-radius: 14px; border: 2px solid color-mix(in srgb, var(--cor) 35%, var(--linha)); background: color-mix(in srgb, var(--cor) 7%, var(--sup)); color: var(--texto); font-weight: 800; font-size: 15px; cursor: pointer; text-align: center; line-height: 1.15; transition: transform .12s ease, background .15s ease, box-shadow .15s ease; }
+.sit-btn:hover { background: color-mix(in srgb, var(--cor) 15%, var(--sup)); }
+.sit-btn:active { transform: scale(.97); }
+.sit-ic { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--cor) 20%, transparent); color: var(--cor); font-size: 14px; flex: none; }
+.sit-btn.ativo { background: var(--cor); border-color: var(--cor); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--cor) 35%, transparent); }
+.sit-btn.ativo .sit-ic { background: rgba(255,255,255,.25); color: #fff; }
+@media (max-width: 560px) { .situacao-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sit-btn { min-height: 58px; font-size: 16px; } }
+
+/* ---------- Card de negociação maior ---------- */
+.negocio { padding: 20px 22px; border-width: 2px; }
+.negocio .preco strong { font-size: clamp(32px, 6vw, 44px); }
+.neg-rot { display: block; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); }
+.neg-andamento { border-color: var(--st-interessado); background: color-mix(in srgb, var(--st-interessado) 8%, var(--sup)); }
+.neg-andamento .neg-rot { color: var(--st-interessado); }
+.neg-fechado { border-color: var(--verde-dinheiro); background: color-mix(in srgb, var(--verde-dinheiro) 9%, var(--sup)); }
+.neg-fechado .neg-rot, .neg-fechado .preco strong { color: var(--verde-dinheiro); }
+.neg-perdido { border-color: var(--st-perdido); background: color-mix(in srgb, var(--st-perdido) 6%, var(--sup)); }
+.neg-perdido .neg-rot { color: var(--st-perdido); }
+
+/* ---------- Métricas: situação dos leads ---------- */
+.faturado-valor { color: var(--verde-dinheiro); }
+.situacoes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.sm-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.sm-nome { font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.sm-nome::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--cor); }
+.sm-num { font-family: var(--f-titulo); font-size: 22px; font-weight: 800; }
+.sm-num small { font-size: 14px; color: var(--suave); font-weight: 700; margin-left: 6px; }
+.sm-trilho { height: 22px; border-radius: 99px; background: var(--sup-2, color-mix(in srgb, var(--texto) 6%, transparent)); overflow: hidden; }
+.sm-barra { height: 100%; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--cor) 75%, #fff), var(--cor)); min-width: 6px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.sm-dinheiro { display: block; margin-top: 6px; font-weight: 800; font-size: 15px; color: var(--cor); }
+.sm-dinheiro.verde { color: var(--verde-dinheiro); font-size: 18px; }
+.taxa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.taxa > div { background: var(--sup); border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px 16px; }
+.taxa strong { display: block; font-family: var(--f-titulo); font-size: 28px; line-height: 1.1; color: var(--cor); }
+.taxa span { font-size: 13px; font-weight: 700; color: var(--suave); }
+@media (max-width: 560px) { .taxa strong { font-size: 22px; } .taxa > div { padding: 12px; } }

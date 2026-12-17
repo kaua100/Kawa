@@ -51,9 +51,10 @@ export const STATUS: { id: StatusLead; nome: string }[] = [
   { id: "contatado", nome: "Contatado" },
   { id: "interessado", nome: "Interessado" },
   { id: "reuniao", nome: "Reunião marcada" },
-  { id: "proposta", nome: "Proposta enviada" },
+  { id: "proposta", nome: "Em negociação" },
   { id: "fechado", nome: "Fechado" },
-  { id: "perdido", nome: "Perdido" },
+  { id: "sem-retorno", nome: "Sem retorno" },
+  { id: "perdido", nome: "Não fechou" },
 ];
 
 export const TIPOS_CONTATO: { id: TipoContato; nome: string }[] = [

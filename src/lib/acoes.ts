@@ -101,6 +101,7 @@ export function sugestao(lead: Lead): { etapa: Etapa; msg: MensagemPronta } {
       id = primeiroNaoEnviado(["pos-entrega", "pos-30dias", "pos-indicacao"], "pos-indicacao");
       break;
     case "perdido":
+    case "sem-retorno":
       id = "recuperacao";
       break;
     case "reuniao":
@@ -176,7 +177,7 @@ export function registrarEnvio(lead: Lead, msgId: string) {
   const { etapa, msg } = mensagemPorId(msgId);
   const espera = msgId in ESPERA ? ESPERA[msgId] : 3;
   const alvo = AVANCA[msgId];
-  if (alvo && lead.status !== "perdido" && ORDEM.indexOf(alvo) > ORDEM.indexOf(lead.status)) {
+  if (alvo && lead.status !== "perdido" && lead.status !== "sem-retorno" && ORDEM.indexOf(alvo) > ORDEM.indexOf(lead.status)) {
     alterarLead(lead.id, (l) => ({
       ...l,
       status: alvo,
@@ -226,7 +227,7 @@ export type Motivo = "novo" | "retorno" | "atrasado";
 /** Data em que o lead deve ser chamado de novo (ou null se não há nada agendado). */
 export function proximoEfetivo(lead: Lead): string | null {
   if (lead.proximoContato) return lead.proximoContato;
-  if (lead.status === "perdido" || lead.status === "fechado") return null;
+  if (lead.status === "perdido" || lead.status === "sem-retorno" || lead.status === "fechado") return null;
   if (lead.contatos.length === 0) return lead.status === "novo" ? hojeISO() : null;
   const ultimo = lead.contatos.reduce((a, c) => (c.data > a ? c.data : a), "");
   return somarDias(3, new Date(ultimo));
@@ -546,7 +547,8 @@ export type Pendencia = "enviar" | "aguardar" | "lembrete" | "fechado" | "perdid
 
 /** O que precisa ser feito com o lead agora, em uma frase curta. */
 export function oQueFazer(lead: Lead): { tipo: Pendencia; texto: string } {
-  if (lead.status === "perdido") return { tipo: "perdido", texto: "Perdido" };
+  if (lead.status === "perdido") return { tipo: "perdido", texto: "Não fechou" };
+  if (lead.status === "sem-retorno") return { tipo: "perdido", texto: "Sem retorno" };
   const prox = sugestao(lead).msg;
   if (lead.status === "fechado") return { tipo: "fechado", texto: `Pós-venda: ${prox.titulo.replaceAll('"', "").toLowerCase()}` };
   const dias = diasDesdeUltimoEnvio(lead);
