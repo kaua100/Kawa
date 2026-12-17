@@ -1356,3 +1356,47 @@ body {
 .limpar-inicio .btn.lixeira { border-color: #f3c1c3; color: #d4343b; background: #fff5f5; display: inline-flex; align-items: center; gap: 8px; }
 .limpar-inicio .btn.lixeira svg { width: 20px; height: 20px; }
 .limpar-inicio > span { font-size: 14.5px; }
+
+/* =========================================================
+   Mais cor e design no fundo das seções
+   ========================================================= */
+body {
+  background:
+    radial-gradient(800px 500px at 105% -5%, rgba(37, 99, 235, .38), transparent 60%),
+    radial-gradient(700px 520px at -10% 105%, rgba(124, 92, 196, .26), transparent 60%),
+    radial-gradient(600px 400px at 50% 55%, rgba(14, 165, 164, .12), transparent 70%),
+    radial-gradient(rgba(29, 78, 216, .16) 1.2px, transparent 1.5px) 0 0 / 22px 22px,
+    linear-gradient(160deg, #e9f0ff 0%, #f3f0ff 50%, #e8f7ff 100%);
+  background-attachment: fixed;
+}
+.card, .situacao, .dobra, .roteiro, .passo-card, .filtros-barra, .vazio, .taxa > div, .faturado > div,
+.negocio:not(.neg-andamento):not(.neg-fechado):not(.neg-perdido) {
+  background:
+    radial-gradient(260px 160px at 100% 0%, rgba(37, 99, 235, .22), transparent 70%),
+    radial-gradient(240px 160px at 0% 100%, rgba(124, 92, 196, .14), transparent 70%),
+    linear-gradient(160deg, #f4f8ff, #ffffff 55%, #f6f3ff) !important;
+  border-color: #c9d8f7 !important;
+}
+.card, .situacao, .dobra, .roteiro, .taxa > div { border-top: 4px solid transparent !important; border-image: linear-gradient(90deg, #1d4ed8, #7c5cc4, #0ea5a4) 1; border-image-slice: 1; }
+.dobra, .situacao, .roteiro, .card { border-radius: var(--raio); }
+.taxa > div:nth-child(1) { background: linear-gradient(150deg, #e4f8ec, #ffffff) !important; }
+.taxa > div:nth-child(2) { background: linear-gradient(150deg, #fff4d9, #ffffff) !important; }
+.taxa > div:nth-child(3) { background: linear-gradient(150deg, #ffeedd, #ffffff) !important; }
+
+/* Abas da ficha e filtros com cor */
+.ficha { background: linear-gradient(180deg, #eef3ff 0%, #f6f2ff 60%, #eefaff 100%); }
+.ficha-abas button.ativo, .alternar button.ativo { background: linear-gradient(120deg, #1d4ed8, #4f46e5) !important; color: #fff !important; }
+.chip.ativo { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+/* Busca: cada empresa com sua cor */
+.achados { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.achado {
+  border: 1.5px solid color-mix(in srgb, var(--cl, #2f7bff) 30%, #dde6f7) !important; border-radius: 16px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--cl, #2f7bff) 14%, #fff), color-mix(in srgb, var(--cl, #2f7bff) 4%, #fff) 70%);
+  position: relative; overflow: hidden;
+}
+.achado::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--cl, #2f7bff); }
+.achado.marcado { background: linear-gradient(150deg, color-mix(in srgb, var(--cl, #2f7bff) 26%, #fff), color-mix(in srgb, var(--cl, #2f7bff) 10%, #fff)); box-shadow: 0 0 0 2px var(--cl, #2f7bff); }
+.achado-info b { font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.achado-emoji { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; font-size: 22px; background: color-mix(in srgb, var(--cl, #2f7bff) 18%, #fff); flex: none; }
+.busca-form { background: linear-gradient(150deg, #e6eeff, #ffffff 60%, #f1ecff) !important; }

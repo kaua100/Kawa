@@ -10,7 +10,8 @@ import { enviarPeloZap, useZap } from "@/lib/zap";
 import { adicionarTokenApify, definirApifyToken, novoId, removerTokenApify, salvarLead, salvarVariosLeads, useEstado } from "@/lib/store";
 import type { Lead, SegmentoId, ServicoId } from "@/lib/types";
 import type { Encontrado } from "@/app/api/apify/status/route";
-import { SeloTemperatura } from "./AcoesRapidas";
+import { SeloTemperatura, corDoLead } from "./AcoesRapidas";
+import { ICONE_NICHO } from "@/lib/icones-nicho";
 import { localParaBusca, localParaLead, nomeRegiao, SeletorFora, SeletorLocal, useLocaisPais, type Local, type LocalFora } from "./SeletorLocal";
 import { IcInsta, IcPino, IcSite, IcZap } from "./Icones";
 
@@ -531,12 +532,12 @@ export default function BuscarLeads({ onImportados, onAbrir }: { onImportados: (
               {lista.map(({ e, i, q, seg }) => {
                 const ja = jaCadastrados.has(chave(e.nome, e.telefone));
                 return (
-                  <li key={i} className={`achado ${ja ? "ja" : ""} ${marcados.has(i) ? "marcado" : ""}`}>
+                  <li key={i} className={`achado ${ja ? "ja" : ""} ${marcados.has(i) ? "marcado" : ""}`} style={{ "--cl": corDoLead(e.nome) } as React.CSSProperties}>
                     <label className="achado-check">
                       <input type="checkbox" disabled={ja} checked={marcados.has(i)} onChange={() => alternar(i)} aria-label={`Selecionar ${e.nome}`} />
                     </label>
                     <div className="achado-info" role="button" tabIndex={0} onClick={() => setAberto(aberto === i ? null : i)} onKeyDown={(ev) => ev.key === "Enter" && setAberto(aberto === i ? null : i)}>
-                      <b>{e.nome}</b>
+                      <b><span className="achado-emoji" aria-hidden>{ICONE_NICHO[seg]}</span>{e.nome}</b>
                       <small>{e.telefone || "Sem telefone"}</small>
                       <div className="achado-tags">
                         {!e.site && <span className="tag laranja">Sem site</span>}
