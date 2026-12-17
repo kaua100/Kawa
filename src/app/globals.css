@@ -1473,3 +1473,13 @@ body {
 .ficha-topo .nicho-sel option { color: #0f1a33; }
 .ficha-topo p span { color: #dbe6ff; }
 .hoje-cab { background: linear-gradient(130deg, #071d6b, #1d4ed8) !important; }
+/* Formulário de busca em azul forte */
+.busca-form { background: linear-gradient(160deg, #0b2a8f 0%, #1d4ed8 60%, #2f6bff 100%) !important; border: 0 !important; color: #fff; box-shadow: 0 20px 40px -20px rgba(11,42,143,.8) !important; }
+.busca-form .campo > span, .busca-form label, .busca-form .check, .busca-form .dica, .busca-form .rotulo, .busca-form h2, .busca-form legend { color: #fff !important; }
+.busca-form .dica a { color: #cfe0ff; }
+.busca-form input:not([type="checkbox"]), .busca-form select { background: #fff !important; color: #0f1a33 !important; border-color: transparent !important; }
+.busca-form .botao-buscar { background: #fff !important; color: #0b2a8f !important; box-shadow: 0 14px 30px -12px rgba(0,0,0,.45); }
+.busca-form .check input { accent-color: #fff; width: 20px; height: 20px; }
+.busca-form .aviso-apify { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.5); color: #fff; }
+.busca-form .nicho { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.35); }
+.busca-form .erro { color: #ffd2d2 !important; }
