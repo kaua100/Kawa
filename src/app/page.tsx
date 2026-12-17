@@ -34,11 +34,13 @@ interface Rota {
 export default function Home() {
   const [sessao, setSessao] = useState<"verificando" | "fora" | "dentro" | "nova-senha">("verificando");
   const [email, setEmail] = useState("");
+  const [foto, setFoto] = useState("");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
         setEmail(data.session.user.email ?? "");
+        setFoto((data.session.user.user_metadata?.foto as string) ?? "");
         setSessao("dentro");
         carregarDados(data.session.user.id);
       } else setSessao("fora");
@@ -47,6 +49,7 @@ export default function Home() {
       if (evento === "PASSWORD_RECOVERY") return setSessao("nova-senha");
       if (evento === "SIGNED_IN" && s) {
         setEmail(s.user.email ?? "");
+        setFoto((s.user.user_metadata?.foto as string) ?? "");
         setSessao((atual) => {
           if (atual !== "dentro") carregarDados(s.user.id);
           return atual === "nova-senha" ? atual : "dentro";
@@ -63,7 +66,7 @@ export default function Home() {
   if (sessao === "verificando") return <div className="tela-carregando"><span className="spinner" /></div>;
   if (sessao === "fora") return <Login />;
   if (sessao === "nova-senha") return <NovaSenha onPronto={() => setSessao("dentro")} />;
-  return <App email={email} />;
+  return <App email={email} foto={foto} setFoto={setFoto} />;
 }
 
 const NAV: { tela: Tela; nome: string; curto: string; Icone: () => React.ReactElement }[] = [
@@ -86,13 +89,54 @@ const TITULO: Record<Tela, string> = {
   config: "Configurações",
 };
 
-function App({ email }: { email: string }) {
+/** Recorta a imagem em quadrado e diminui para caber no perfil. */
+function escolherFoto(): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.onchange = () => {
+      const f = input.files?.[0];
+      if (!f) return reject(new Error("sem arquivo"));
+      const img = new Image();
+      img.onload = () => {
+        const lado = Math.min(img.width, img.height);
+        const c = document.createElement("canvas");
+        c.width = c.height = 200;
+        c.getContext("2d")!.drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, 200, 200);
+        URL.revokeObjectURL(img.src);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = () => reject(new Error("imagem inválida"));
+      img.src = URL.createObjectURL(f);
+    };
+    input.click();
+  });
+}
+
+function Avatar({ foto, letra }: { foto: string; letra: string }) {
+  return foto ? <img src={foto} alt="Sua foto" /> : <>{letra}</>;
+}
+
+function App({ email, foto, setFoto }: { email: string; foto: string; setFoto: (f: string) => void }) {
   const { leads, vendedor, carregando } = useEstado();
   const integ = useIntegracoes();
   const [rota, setRota] = useState<Rota>({ tela: "hoje", ficha: null });
   const [toast, setToast] = useState("");
   const [menuConta, setMenuConta] = useState(false);
   const [passosIphone, setPassosIphone] = useState(false);
+  const [perfil, setPerfil] = useState(false);
+  const letra = (vendedor || email || "?")[0].toUpperCase();
+  const trocarFoto = async () => {
+    try {
+      const nova = await escolherFoto();
+      setFoto(nova);
+      const { error } = await supabase.auth.updateUser({ data: { foto: nova } });
+      setToast(error ? "Não foi possível salvar a foto" : "Foto atualizada");
+    } catch {
+      /* cancelou */
+    }
+  };
   const inst = useInstalar();
   const zap = useZap(true);
   const conversas = useConversas();
@@ -191,6 +235,7 @@ function App({ email }: { email: string }) {
           <EscolherTema />
           {menuConta && (
             <div className="conta-menu" role="dialog" aria-label="Sua conta">
+              <button onClick={trocarFoto}>{foto ? "Trocar foto" : "Colocar foto"}</button>
               <label htmlFor="vendedor">Seu nome</label>
               <input id="vendedor" value={vendedor} onChange={(e) => definirVendedor(e.target.value)} placeholder="Ex.: Kaua" />
               <button onClick={() => { setMenuConta(false); ir({ tela: "config" }); }}>
@@ -205,7 +250,7 @@ function App({ email }: { email: string }) {
             </div>
           )}
           <button className="conta" onClick={() => setMenuConta((v) => !v)} aria-expanded={menuConta}>
-            <span className="conta-avatar">{(vendedor || email || "?")[0].toUpperCase()}</span>
+            <span className="conta-avatar"><Avatar foto={foto} letra={letra} /></span>
             <span className="conta-nome">
               <b>{vendedor || "Seu nome"}</b>
               <small>{email}</small>
@@ -224,7 +269,7 @@ function App({ email }: { email: string }) {
         <span className="barra-acoes">
           <TrocarTema />
           <button className="sair-mobile" onClick={() => ir({ tela: "config" })} aria-label="Configurações e WhatsApp"><IcConfig /><span className={`zap-ponto ${zap.conectado ? "ok" : ""}`} /></button>
-          <button className="sair-mobile" onClick={() => supabase.auth.signOut()} aria-label="Sair da conta"><IcSair /></button>
+          <button className="avatar-mobile" onClick={() => setPerfil(true)} aria-label="Seu perfil"><Avatar foto={foto} letra={letra} /></button>
         </span>
       </header>
 
@@ -282,6 +327,20 @@ function App({ email }: { email: string }) {
         />
       )}
 
+      {perfil && (
+        <div className="perfil-fundo" onClick={() => setPerfil(false)}>
+          <div className="perfil-folha" role="dialog" aria-label="Seu perfil" onClick={(e) => e.stopPropagation()}>
+            <div className="perfil-cab">
+              <span className="avatar-grande"><Avatar foto={foto} letra={letra} /></span>
+              <div><b>{vendedor || "Seu nome"}</b><small>{email}</small></div>
+            </div>
+            <button className="btn prim" onClick={trocarFoto}>{foto ? "Trocar foto" : "Colocar foto"}</button>
+            {foto && <button className="btn" onClick={async () => { setFoto(""); await supabase.auth.updateUser({ data: { foto: "" } }); setToast("Foto removida"); }}>Tirar foto</button>}
+            <input value={vendedor} onChange={(e) => definirVendedor(e.target.value)} placeholder="Seu nome" aria-label="Seu nome" />
+            <button className="btn" onClick={() => supabase.auth.signOut()}><IcSair /> Sair da conta</button>
+          </div>
+        </div>
+      )}
       {passosIphone && <PassosIphone onFechar={() => setPassosIphone(false)} />}
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
