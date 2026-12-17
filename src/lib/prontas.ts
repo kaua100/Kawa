@@ -332,25 +332,25 @@ Fica pronto e online em até 4 dias úteis.`,
         titulo: "Passar o valor",
         quando: "Se perguntarem o valor.",
         categoria: "fechamento",
-        texto: (c) => `Para deixar tudo pronto, o investimento é de ${c.preco} no Pix ou ${c.parcelas}.
+        texto: (c) => `Conseguimos uma condição especial pra vocês: o investimento para deixar tudo pronto é de ${c.preco} no Pix ou ${c.parcelas}.
 
-Já inclui site, domínio e hospedagem. Sem mensalidade, só R$ 40 por ano do domínio. Fica completo em até 4 dias úteis.
+A hospedagem já vai junto e não tem mensalidade. Depois, só o domínio, que é R$ 40 por ano.
 
 Se gostarem, a gente já pode dar andamento e iniciar o projeto.`,
         trad: {
           en: (c) => `To get everything ready, the investment is ${c.preco}, one-time (50% to start, 50% when it's live).
 
-It includes the website, domain and hosting, with no monthly fee. It's complete within 4 business days.
+Hosting is included and there's no monthly fee.
 
 If you like it, we can get started right away.`,
           es: (c) => `Para dejarlo todo listo, la inversión es de ${c.preco}, en un único pago (50% al empezar y 50% al publicar).
 
-Incluye web, dominio y alojamiento, sin cuota mensual. Queda completa en un máximo de 4 días hábiles.
+El alojamiento va incluido y no hay cuota mensual.
 
 Si os gusta, podemos empezar el proyecto ya.`,
           "pt-PT": (c) => `Para deixar tudo pronto, o investimento é de ${c.preco}, num único pagamento (50% para começar e 50% quando estiver online).
 
-Inclui site, domínio e alojamento, sem mensalidade. Fica completo em até 4 dias úteis.
+O alojamento já vai incluído e não há mensalidade.
 
 Se gostarem, podemos avançar e começar o projeto.`,
         },
@@ -361,26 +361,26 @@ Se gostarem, podemos avançar e começar o projeto.`,
         quando: "Quando aceitarem.",
         categoria: "fechamento",
         texto: () => `Perfeito! Para darmos início ao projeto, me mandem:
-• Logo e fotos
+• Logo e fotos (se quiserem mandar)
 • Nome do responsável
 • CPF ou CNPJ
 • E-mail (pessoal ou da empresa)
 • Telefone`,
         trad: {
           en: () => `Great! To get the project started, please send me:
-• Your logo and photos
+• Your logo and photos (if you'd like)
 • Name of the person responsible
 • Business registration number
 • Email
 • Phone number`,
           es: () => `¡Perfecto! Para empezar el proyecto, mandadme:
-• Logo y fotos
+• Logo y fotos (si queréis)
 • Nombre del responsable
 • NIF/CIF
 • Email (personal o de la empresa)
 • Teléfono`,
           "pt-PT": () => `Perfeito! Para darmos início ao projeto, enviem-me:
-• Logótipo e fotos
+• Logótipo e fotos (se quiserem)
 • Nome do responsável
 • NIF
 • Email (pessoal ou da empresa)
