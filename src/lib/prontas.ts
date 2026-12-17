@@ -607,14 +607,14 @@ Dá uma lida com calma e me fala o que achou. Se preferir, te explico por áudio
       },
       {
         id: "obj-sem-retorno-1",
-        titulo: "\"Já tive site e não deu retorno\" (1/2)",
+        titulo: "\"Já tive site / já investi e não deu resultado\" (1/2)",
         quando: "Primeira resposta.",
         categoria: "objecoes",
         texto: (c) => `Entendo${c.vc}. Mas por curiosidade, quando você investiu no site, existia alguma estratégia para atrair clientes até ele ou foi feita apenas a criação da página?`,
       },
       {
         id: "obj-sem-retorno-2",
-        titulo: "\"Já tive site e não deu retorno\" (2/2)",
+        titulo: "\"Já tive site / já investi e não deu resultado\" (2/2)",
         quando: "Logo depois da primeira.",
         categoria: "objecoes",
         texto: () => `Pergunto isso porque existem dois problemas bem diferentes: ter um site que ninguém encontra e ter um site que recebe visitantes, mas não consegue convertê-los em clientes.
@@ -623,7 +623,7 @@ Antes de te recomendar um novo investimento, gostaria de entender o que deu erra
       },
       {
         id: "obj-sem-retorno-3",
-        titulo: "\"Já tive site e não deu retorno\": o que faltou",
+        titulo: "\"Já tive site / já investi e não deu resultado\": o que faltou",
         quando: "Se disserem que foi só a criação da página.",
         categoria: "objecoes",
         texto: (c) => `Então provavelmente faltou o que fica por trás:
