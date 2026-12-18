@@ -78,6 +78,12 @@ export function passoAtual(lead: Lead, rota: RotaId = lead.roteiro ?? "conversa"
   return { rota, indice: i === -1 ? passos.length - 1 : i, concluido: i === -1, enviados };
 }
 
+/** Mensagem que o botão do WhatsApp manda: a próxima do roteiro ainda não enviada. */
+export function proximaMensagemId(lead: Lead) {
+  const p = passoAtual(lead);
+  return p.concluido ? sugestao(lead).msg.id : ROTEIROS[p.rota].passos[p.indice].msg;
+}
+
 /** Lembrete para quem não respondeu: o próximo follow-up ainda não enviado. */
 export function proximoLembrete(lead: Lead) {
   const enviados = enviadosDe(lead);

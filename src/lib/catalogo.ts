@@ -1040,7 +1040,7 @@ const PISTAS: [SegmentoId, RegExp][] = [
   ["autopecas", /auto ?pe[cç]as|pe[cç]as automotivas|acess[oó]rios automotivos|acess[oó]rios para (carro|ve[ií]culo)/i],
   ["loja-carros", /revenda de (carros|ve[ií]culos)|concession[aá]ria|loja de (carros|ve[ií]culos)|seminovos|multimarcas|ve[ií]culos usados/i],
   ["barbearia", /barbear|barber/i],
-  ["clinica-estetica", /est[eé]tica (facial|corporal)|cl[ií]nica de est[eé]tica|esteticista|depila|harmoniza|spa\b|sobrancelha|c[ií]lios|micropigment/i],
+  ["clinica-estetica", /est[eé]tica (facial|corporal)|cl[ií]nica de est[eé]tica|esteticista|depila|harmoniza|(?<![a-zà-ú])spa(?![a-zà-ú])|sobrancelha|c[ií]lios|micropigment/i],
   ["estetica-automotiva", /est[eé]tica automotiva|detail|lava.?r[aá]pido|lava.?jato|polimento|envelopament|insulfilm|car ?wash/i],
   ["odontologia", /dent|odonto|ortodon|implante dent/i],
   ["psicologia", /psic[oó]log|psicoterap|terapeuta/i],
@@ -1063,8 +1063,10 @@ const PISTAS: [SegmentoId, RegExp][] = [
 ];
 
 export function detectarSegmento(...textos: (string | undefined)[]): SegmentoId | null {
-  const t = textos.filter(Boolean).join(" ");
-  if (!t) return null;
-  for (const [id, re] of PISTAS) if (re.test(t)) return id;
+  // Um texto por vez: a categoria do Google vale mais que o nome da empresa.
+  for (const t of textos) {
+    if (!t) continue;
+    for (const [id, re] of PISTAS) if (re.test(t)) return id;
+  }
   return null;
 }

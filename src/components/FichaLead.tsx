@@ -15,7 +15,6 @@ import {
   ROTEIROS,
   ctxDoLead,
   sugerirPreco,
-  sugestao,
   textoDaMensagem,
   type RotaId,
   parcelado, valorTexto } from "@/lib/acoes";
@@ -256,9 +255,8 @@ function AbaWhats({ lead, vendedor }: { lead: Lead; vendedor: string }) {
   const rota: RotaId = lead.roteiro ?? "conversa";
   const atual = passoAtual(lead, rota);
   const passos = ROTEIROS[rota].passos;
-  const sugerida = sugestao(lead).msg.id;
-  const noRoteiro = passos.findIndex((p) => p.msg === sugerida);
-  const [indice, setIndice] = useState(noRoteiro >= 0 ? noRoteiro : atual.indice);
+  // Sempre a próxima que ainda não foi enviada: só avança 1 por envio.
+  const [indice, setIndice] = useState(atual.indice);
   const msgId = passos[Math.min(indice, passos.length - 1)].msg;
   return (
     <>

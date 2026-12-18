@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { avisar } from "@/lib/api";
 import { enviarPeloZap, useZap } from "@/lib/zap";
-import { linkMaps, linkZap, qualificar, registrarEnvio, sugestao, temWhatsApp, textoDaMensagem, type DadosQualificacao } from "@/lib/acoes";
+import { linkMaps, linkZap, proximaMensagemId, qualificar, registrarEnvio, temWhatsApp, textoDaMensagem, type DadosQualificacao } from "@/lib/acoes";
 import { useEstado } from "@/lib/store";
 import type { Lead } from "@/lib/types";
 import { IcPino, IcZap } from "./Icones";
@@ -16,7 +16,7 @@ export function BotaoZap({ lead, msgId, texto, rotulo, compacto }: { lead: Lead;
   const { vendedor } = useEstado();
   const zap = useZap();
   const [enviando, setEnviando] = useState(false);
-  const id = msgId ?? sugestao(lead).msg.id;
+  const id = msgId ?? proximaMensagemId(lead);
   const corpo = texto ?? textoDaMensagem(lead, id, vendedor);
   const direto = zap.configurado && zap.conectado && temWhatsApp(lead);
   return (
